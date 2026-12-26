@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFT Radar // Live Tactical Position Tracker</title>
+  <meta name="description" content="100% local Escape from Tarkov screenshot position tracker with high-detail vector maps. Runs privately in your browser with zero uploads." />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <!-- Full-bleed Leaflet Interactive Map -->
+    <div id="map"></div>
+
+    <!-- Floating Top Glass Command Dock -->
+    <header class="floating-topbar glass">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 20L12 16L4 20L12 2Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">EFT RADAR</span>
+          <span class="brand-sub" id="mode-subtitle">LOCAL TELEMETRY</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="map-picker">
+        <span class="micro-label">MAP</span>
+        <select id="map-select" class="modern-select" aria-label="Select Tarkov Map"></select>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toolbar-actions">
+        <button id="btn-center" class="icon-btn" title="Center on player">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+          </svg>
+          <span>Center</span>
+        </button>
+
+        <button id="btn-fit" class="icon-btn" title="Fit entire map">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+          <span>Fit</span>
+        </button>
+
+        <button id="btn-clear-trail" class="icon-btn" title="Clear breadcrumb trail">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+          </svg>
+          <span>Clear</span>
+        </button>
+
+        <label class="chip-toggle" title="Show POI & street callouts">
+          <input type="checkbox" id="labels-toggle" checked />
+          <span class="chip-ui">Labels</span>
+        </label>
+
+        <label class="chip-toggle" title="Show PMC, Scav & Co-op extracts">
+          <input type="checkbox" id="extracts-toggle" checked />
+          <span class="chip-ui">Exits</span>
+        </label>
+
+        <label class="chip-toggle chip-violet" title="Show map-to-map transit points">
+          <input type="checkbox" id="transits-toggle" checked />
+          <span class="chip-ui">Transits</span>
+        </label>
+
+        <label class="chip-toggle" title="Auto-pan map to latest player position">
+          <input type="checkbox" id="follow-toggle" checked />
+          <span class="chip-ui">Follow</span>
+        </label>
+
+        <label class="chip-toggle chip-danger" title="Auto-delete processed coordinate screenshots">
+          <input type="checkbox" id="header-autodelete-toggle" />
+          <span class="chip-ui">Auto-Del</span>
+        </label>
+      </div>
+
+      <div class="topbar-right">
+        <div id="raid-status" class="status-dot-pill muted-pill hidden" title="Detected Escape from Tarkov raid status from Logs">
+          <span class="pulse-dot"></span>
+          <span>MENU</span>
+        </div>
+        <div id="ws-status" class="status-dot-pill warn" title="Connection mode">
+          <span class="pulse-dot"></span>
+          <span>INIT</span>
+        </div>
+        <div id="watcher-status" class="status-dot-pill warn" title="Folder watcher status">
+          <span class="pulse-dot"></span>
+          <span>WATCH</span>
+        </div>
+        <button id="btn-open-info" class="icon-btn icon-only" title="How to use, Safety & Map Credits" aria-label="Help and Credits">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5" />
+            <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button id="btn-toggle-drawer" class="icon-btn icon-only" title="Toggle HUD Panel" aria-label="Toggle HUD Panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M15 3v18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Browser-Direct Mode Onboarding Banner (shown when hosted statically & no folder selected yet) -->
+    <div id="browser-connect-banner" class="connect-banner glass hidden">
+      <div class="connect-copy">
+        <div class="connect-title">Connect your Tarkov Screenshots folder</div>
+        <div class="connect-sub" id="connect-banner-sub">
+          100% local in your browser — nothing is uploaded. Select <code>Documents\Escape from Tarkov\Screenshots</code> to begin.
+        </div>
+      </div>
+      <div class="connect-actions">
+        <button id="btn-banner-reconnect" class="btn-ghost hidden" type="button">Reconnect Last Folder</button>
+        <button id="btn-banner-pick" class="btn-accent" type="button">Select Folder</button>
+      </div>
+    </div>
+
+    <!-- Floating Floor & Exit Filter Bar (Bottom-Left above HUD) -->
+    <div class="floating-controls-row">
+      <div id="floor-bar" class="floating-pill-group glass hidden">
+        <span class="micro-label">FLOOR</span>
+        <div id="floor-buttons" class="floor-buttons"></div>
+      </div>
+
+      <div id="poi-filter-bar" class="floating-pill-group glass">
+        <span class="micro-label">EXITS</span>
+        <button id="filter-pmc" class="legend-chip active pmc" type="button" title="Toggle PMC extracts">
+          <span class="legend-dot"></span>PMC
+        </button>
+        <button id="filter-scav" class="legend-chip active scav" type="button" title="Toggle Scav extracts">
+          <span class="legend-dot"></span>Scav
+        </button>
+        <button id="filter-shared" class="legend-chip active shared" type="button" title="Toggle Shared / Co-op extracts">
+          <span class="legend-dot"></span>Co-op
+        </button>
+        <button id="filter-transits" class="legend-chip active transit" type="button" title="Toggle map-to-map transits">
+          <span class="legend-diamond"></span>Transit
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Left Coordinate & Attribution Bar -->
+    <div class="floating-bottom-hud glass">
+      <div class="hud-stat">
+        <span class="micro-label">PLAYER</span>
+        <span id="hud-player-summary" class="mono">Awaiting raid screenshot…</span>
+      </div>
+      <div class="divider-sm"></div>
+      <div class="hud-stat">
+        <span class="micro-label">CURSOR</span>
+        <span id="cursor-coords" class="mono">X: — &nbsp; Z: —</span>
+      </div>
+      <div class="divider-sm"></div>
+      <div class="hud-stat muted-stat">
+        <a
+          id="hud-source"
+          class="hud-link mono"
+          href="https://github.com/the-hideout/tarkov-dev-svg-maps"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Maps by tarkov.dev community (CC BY-NC-SA 4.0)"
+        >Maps: tarkov.dev (CC BY-NC-SA)</a>
+      </div>
+    </div>
+
+    <!-- Floating Right Glass Telemetry & Command Drawer -->
+    <aside id="hud-drawer" class="floating-drawer glass">
+      <div class="drawer-hero">
+        <div class="hero-top">
+          <span class="section-eyebrow">LIVE TELEMETRY</span>
+          <span id="bounds-badge" class="pill-badge muted">NO SIGNAL</span>
+        </div>
+
+        <div class="compass-row">
+          <div class="compass-dial" title="Map-aligned player heading (0° = North)">
+            <svg viewBox="0 0 100 100" class="compass-svg">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0.04)" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="rgba(7,10,16,0.75)" stroke="url(#ringGrad)" stroke-width="1.5" />
+              <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 5" />
+              <text x="50" y="15" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="700">N</text>
+              <text x="87" y="53" text-anchor="middle" fill="#64748b" font-size="8.5">E</text>
+              <text x="50" y="92" text-anchor="middle" fill="#64748b" font-size="8.5">S</text>
+              <text x="13" y="53" text-anchor="middle" fill="#64748b" font-size="8.5">W</text>
+              <g id="compass-needle" transform="rotate(0 50 50)">
+                <polygon points="50,18 55.5,52 50,46 44.5,52" fill="#f59e0b" />
+                <polygon points="50,80 53.5,52 50,56 46.5,52" fill="#475569" />
+                <circle cx="50" cy="50" r="3.5" fill="#f8fafc" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="heading-stack">
+            <div class="heading-primary">
+              <span id="debug-yaw" class="yaw-value mono">—°</span>
+              <span id="debug-cardinal" class="cardinal-chip">—</span>
+            </div>
+            <div class="heading-sub mono">
+              <span id="debug-pitch">PITCH —°</span>
+              <span class="dot-sep">·</span>
+              <span id="debug-timestamp">No capture yet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="xyz-strip">
+          <div class="xyz-cell">
+            <span class="micro-label">X</span>
+            <span id="debug-x" class="xyz-val mono">—</span>
+          </div>
+          <div class="xyz-cell">
+            <span class="micro-label">Y (ALT)</span>
+            <span id="debug-y" class="xyz-val mono">—</span>
+          </div>
+          <div class="xyz-cell">
+            <span class="micro-label">Z</span>
+            <span id="debug-z" class="xyz-val mono">—</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="debug" role="tab">Debug</button>
+        <button class="tab-btn" data-tab="watcher" role="tab">Watcher</button>
+        <button class="tab-btn" data-tab="bounds" role="tab">Bounds</button>
+      </nav>
+
+      <div class="drawer-body">
+        <!-- TAB 1: DEBUG & ACTIVITY LOG -->
+        <section class="tab-pane active" data-pane="debug">
+          <dl class="kv-card mono">
+            <div class="kv-row">
+              <dt>QUATERNION</dt>
+              <dd id="debug-quat">—</dd>
+            </div>
+            <div class="kv-row">
+              <dt>LEAFLET CRS</dt>
+              <dd id="debug-crs">—</dd>
+            </div>
+            <div class="kv-row">
+              <dt>NORM (U, V)</dt>
+              <dd id="debug-uv">—</dd>
+            </div>
+            <div class="kv-row">
+              <dt>FILENAME</dt>
+              <dd id="debug-filename">—</dd>
+            </div>
+          </dl>
+
+          <div class="sub-header">
+            <span class="section-eyebrow">PARSER ACTIVITY</span>
+            <span id="watcher-counts" class="mono muted-xs">0 OK · 0 IGN</span>
+          </div>
+
+          <ul id="event-log" class="event-list">
+            <li class="event-empty">Waiting for new .png screenshots…</li>
+          </ul>
+        </section>
+
+        <!-- TAB 2: WATCHER SETTINGS -->
+        <section class="tab-pane" data-pane="watcher">
+          <!-- Local Server Folder Controls -->
+          <div id="server-watcher-controls" class="field-block">
+            <label for="watch-folder-input" class="section-eyebrow">SCREENSHOTS FOLDER</label>
+            <div class="input-action-row">
+              <input
+                id="watch-folder-input"
+                type="text"
+                class="modern-input mono"
+                placeholder="./test-screenshots"
+                spellcheck="false"
+              />
+              <button id="btn-apply-folder" class="btn-accent">Apply</button>
+            </div>
+
+            <div class="preset-pills">
+              <button id="btn-preset-test" class="pill-btn" type="button">./test-screenshots</button>
+              <button id="btn-preset-tarkov" class="pill-btn" type="button">Tarkov Documents</button>
+            </div>
+
+            <div id="watch-resolved-path" class="resolved-note mono"></div>
+
+            <div id="watch-error-banner" class="alert-box hidden">
+              <span id="watch-error-text"></span>
+              <button id="btn-create-folder" class="pill-btn" type="button">Create Folder</button>
+            </div>
+          </div>
+
+          <!-- Browser Direct Mode Controls (Zero-Install Static Hosting) -->
+          <div id="browser-watcher-controls" class="field-block hidden">
+            <span class="section-eyebrow">BROWSER FOLDER ACCESS</span>
+            <p class="setting-desc">
+              Runs 100% inside your browser tab. Point it to <code>Documents\Escape from Tarkov\Screenshots</code>—no files are ever uploaded.
+            </p>
+            <div class="action-row">
+              <button id="btn-pick-folder" class="btn-accent full" type="button">Select Screenshots Folder</button>
+              <button id="btn-reconnect-folder" class="btn-ghost hidden" type="button">Reconnect</button>
+            </div>
+            <div id="browser-folder-status" class="resolved-note mono">No folder connected yet.</div>
+            <div id="browser-unsupported-box" class="alert-box hidden">
+              <span>Your browser does not support local folder access. Open this site in Chrome, Edge, or Brave.</span>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-copy">
+              <div class="setting-title">Auto-delete processed screenshots</div>
+              <div class="setting-desc">Deletes parsed raid PNGs after reading; menu screenshots without coordinates are kept.</div>
+            </div>
+            <label class="modern-switch">
+              <input type="checkbox" id="auto-delete-toggle" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <!-- Local Server Logs Watcher Controls -->
+          <div id="server-logs-controls" class="field-block">
+            <div class="sub-header">
+              <label for="logs-folder-input" class="section-eyebrow">TARKOV LOGS (AUTO-MAP)</label>
+              <span id="logs-status-badge" class="pill-badge muted">OFF</span>
+            </div>
+            <div class="input-action-row">
+              <input
+                id="logs-folder-input"
+                type="text"
+                class="modern-input mono"
+                placeholder="C:\Battlestate Games\EFT\Logs"
+                spellcheck="false"
+              />
+              <button id="btn-apply-logs" class="btn-accent">Apply</button>
+            </div>
+            <div class="preset-pills">
+              <button id="btn-preset-logs" class="pill-btn" type="button">Auto-Detect Logs</button>
+            </div>
+            <div id="logs-resolved-path" class="resolved-note mono"></div>
+            <div id="logs-error-banner" class="alert-box hidden">
+              <span id="logs-error-text"></span>
+            </div>
+          </div>
+
+          <!-- Browser Direct Mode Logs Controls -->
+          <div id="browser-logs-controls" class="field-block hidden">
+            <div class="sub-header">
+              <span class="section-eyebrow">TARKOV LOGS (OPTIONAL AUTO-MAP)</span>
+              <span id="browser-logs-badge" class="pill-badge muted">OFF</span>
+            </div>
+            <p class="setting-desc">
+              Optional: select your game's <code>Logs</code> folder to automatically switch maps and clear old trails when loading into a raid.
+            </p>
+            <div class="action-row">
+              <button id="btn-pick-logs" class="btn-ghost full" type="button">Select Logs Folder</button>
+              <button id="btn-reconnect-logs" class="btn-ghost hidden" type="button">Reconnect</button>
+            </div>
+            <div id="browser-logs-status" class="resolved-note mono">Not connected (manual map selection).</div>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-copy">
+              <div class="setting-title">Auto-switch map on raid load</div>
+              <div class="setting-desc">Switches the map automatically when Tarkov loads a location.</div>
+            </div>
+            <label class="modern-switch green-switch">
+              <input type="checkbox" id="auto-switch-map-toggle" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-copy">
+              <div class="setting-title">Auto-clear trail on new raid</div>
+              <div class="setting-desc">Clears the previous raid's breadcrumb trail when a new raid starts loading.</div>
+            </div>
+            <label class="modern-switch green-switch">
+              <input type="checkbox" id="auto-clear-trail-toggle" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- TAB 3: BOUNDS & MAP APPEARANCE -->
+        <section class="tab-pane" data-pane="bounds">
+          <div class="sub-header">
+            <span class="section-eyebrow">CALIBRATION</span>
+            <span id="bounds-map-name" class="pill-badge amber">CUSTOMS</span>
+          </div>
+
+          <div class="bounds-grid">
+            <label class="input-stack">
+              <span>minX</span>
+              <input id="bound-minX" type="number" step="0.1" class="modern-input mono" />
+            </label>
+            <label class="input-stack">
+              <span>maxX</span>
+              <input id="bound-maxX" type="number" step="0.1" class="modern-input mono" />
+            </label>
+            <label class="input-stack">
+              <span>minZ</span>
+              <input id="bound-minZ" type="number" step="0.1" class="modern-input mono" />
+            </label>
+            <label class="input-stack">
+              <span>maxZ</span>
+              <input id="bound-maxZ" type="number" step="0.1" class="modern-input mono" />
+            </label>
+            <label class="input-stack">
+              <span>Map Rot (°)</span>
+              <input id="bound-coordRot" type="number" step="90" class="modern-input mono" />
+            </label>
+            <label class="input-stack">
+              <span>Yaw Offset (°)</span>
+              <input id="bound-yawOffset" type="number" step="1" class="modern-input mono" value="0" />
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-save-bounds" class="btn-accent full">Save Calibration</button>
+            <button id="btn-reset-bounds" class="btn-ghost">Reset</button>
+          </div>
+
+          <div class="setting-card brightness-card">
+            <div class="slider-header">
+              <span class="section-eyebrow">MAP BRIGHTNESS</span>
+              <span id="brightness-value" class="mono muted-xs">100%</span>
+            </div>
+            <input id="map-brightness" type="range" min="55" max="135" value="100" class="modern-range" />
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Help, Safety & Attribution Modal -->
+    <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+      <div class="modal-card glass">
+        <div class="modal-header">
+          <h2 id="info-modal-title">How EFT Radar Works &amp; Credits</h2>
+          <button id="btn-close-info" class="icon-btn icon-only" aria-label="Close modal">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="info-section">
+            <h3>1. How Tracking Works (Manual GPS Ping)</h3>
+            <p>
+              Each time you press your <strong>Tarkov Screenshot key inside a raid</strong>, the game writes your <code>X, Y, Z</code> coordinates and facing angle into the filename. One screenshot plots one position pin and connects your trail—press it again whenever you want an updated ping.
+            </p>
+            <p class="info-note">
+              <strong>Windows 11 Tip:</strong> If pressing <code>PrtScn</code> saves to <code>Pictures\Screenshots</code> instead of <code>Documents\Escape from Tarkov\Screenshots</code>, rebind <strong>Screenshot</strong> inside Tarkov (<em>Settings → Controls</em>) to a free key like <code>F11</code>, <code>Insert</code>, or a mouse side button.
+            </p>
+          </div>
+
+          <div class="info-section">
+            <h3>2. Privacy &amp; Anti-Cheat Safety</h3>
+            <p>
+              This app is <strong>100% local and passive</strong>—it only reads screenshot filenames from the folder you choose. No screenshots or data are uploaded anywhere, and it never touches game memory or network traffic. Keep screenshots manual (avoid automated key-pressing macros).
+            </p>
+          </div>
+
+          <div class="info-section">
+            <h3>3. Map Attribution &amp; License</h3>
+            <p>
+              Interactive vector maps and coordinate calibrations are sourced from the open-source
+              <a href="https://tarkov.dev/" target="_blank" rel="noopener noreferrer">tarkov.dev</a> ecosystem
+              (<a href="https://github.com/the-hideout/tarkov-dev-svg-maps" target="_blank" rel="noopener noreferrer">the-hideout/tarkov-dev-svg-maps</a>),
+              used under <strong>Creative Commons CC BY-NC-SA 4.0</strong> (Attribution · Non-Commercial · Share-Alike).
+              Not affiliated with Battlestate Games.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="browser-watcher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

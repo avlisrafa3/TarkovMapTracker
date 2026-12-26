@@ -1,0 +1,3643 @@
+[
+  {
+    "id": "customs",
+    "name": "Customs",
+    "image": "/maps/customs.svg",
+    "isVectorSvg": true,
+    "width": 1062.48,
+    "height": 535.17,
+    "bounds": {
+      "minX": -372,
+      "maxX": 698,
+      "minZ": -307,
+      "maxZ": 237
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Third_Floor",
+        "default": false
+      },
+      {
+        "name": "Underground",
+        "svgLayer": "Underground_Level",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": -215,
+        "z": -119,
+        "text": "Big Red",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 200,
+        "z": 150,
+        "text": "Dorms",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 404,
+        "z": 31,
+        "text": "New Gas",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 331,
+        "z": -173,
+        "text": "Old Gas",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 201,
+        "z": -127,
+        "text": "Fortress",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 83,
+        "z": -153,
+        "text": "Crackhouse",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 567,
+        "z": -67,
+        "text": "Streamer House",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -69,
+        "z": 9,
+        "text": "Main Bridge",
+        "rotation": "6",
+        "size": 90
+      },
+      {
+        "x": 110,
+        "z": 85,
+        "text": "Sniper Hill",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -288,
+        "z": -134,
+        "text": "Storage",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -211,
+        "z": -219,
+        "text": "Trailer Park",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -66,
+        "z": 46,
+        "text": "Junk Bridge",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 106,
+        "z": -90,
+        "text": "Repair Shop",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 491,
+        "z": 63,
+        "text": "Sniper Ridge",
+        "rotation": "5",
+        "size": 70
+      },
+      {
+        "x": 75,
+        "z": -9,
+        "text": "Old Construction",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 200,
+        "z": -13,
+        "text": "Skeleton",
+        "rotation": "-9",
+        "size": 70
+      },
+      {
+        "x": 390,
+        "z": -94,
+        "text": "Warehouse 3",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 472,
+        "z": -67,
+        "text": "Depot",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 555,
+        "z": -118,
+        "text": "Warehouse 7",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 572,
+        "z": 0,
+        "text": "Military Checkpoint",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 238,
+        "z": 53,
+        "text": "Bus Station",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 333,
+        "z": -67,
+        "text": "Warehouse 4",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 497,
+        "z": 110,
+        "text": "Powerline Tower",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 46,
+        "z": -59,
+        "text": "Warehouse 17",
+        "rotation": 0,
+        "size": 90
+      }
+    ],
+    "extracts": [
+      {
+        "id": "d2cefbb74bd24ffc53a1a3a148069483c5fae6cb",
+        "name": "Old Gas Station",
+        "faction": "scav",
+        "x": 310.71,
+        "y": -1.63,
+        "z": -174.95
+      },
+      {
+        "id": "f367bab752ed8474989104613d1151e9434f2bd4",
+        "name": "Railroad to Reserve",
+        "faction": "pmc",
+        "x": 489.06,
+        "y": 3.83,
+        "z": 221.39
+      },
+      {
+        "id": "ab12c1f902a669fb0c940820e8cc40d7131e3208",
+        "name": "UN Checkpoint",
+        "faction": "pmc",
+        "x": -336.33,
+        "y": 2.19,
+        "z": -86.39
+      },
+      {
+        "id": "92e7412193276c1044299b51d930440cdab835e4",
+        "name": "Administration Gate",
+        "faction": "scav",
+        "x": 664.71,
+        "y": 2.88,
+        "z": -55.33
+      },
+      {
+        "id": "1e7baccc265b49195aead2e783779cbca83d73f3",
+        "name": "Old Road Gate",
+        "faction": "scav",
+        "x": 181.77,
+        "y": 1.5,
+        "z": 214.01
+      },
+      {
+        "id": "aa56e9228b8452533873eeffa11b587007f49429",
+        "name": "RUAF Roadblock",
+        "faction": "pmc",
+        "x": -10.25,
+        "y": 1.92,
+        "z": -138.45
+      },
+      {
+        "id": "ad8fc418508df45199927afc5ea8c981337ecd64",
+        "name": "RUAF Roadblock",
+        "faction": "scav",
+        "x": -9.44,
+        "y": 1.65,
+        "z": -138.74
+      },
+      {
+        "id": "6eee3e566de0b079cd76f204d297ba954b301e8c",
+        "name": "Sniper Roadblock",
+        "faction": "scav",
+        "x": 15.08,
+        "y": 0.14,
+        "z": 126.29
+      },
+      {
+        "id": "c9e36de4f1b9f73f4698b5ba46135a1e0aafb434",
+        "name": "Factory Shacks",
+        "faction": "scav",
+        "x": 205.59,
+        "y": 3.72,
+        "z": 3.31
+      },
+      {
+        "id": "fc4876c616edf234b1b0b75fb02fce784e54a6c2",
+        "name": "Crossroads",
+        "faction": "scav",
+        "x": -336.18,
+        "y": 2.19,
+        "z": -86.27
+      },
+      {
+        "id": "f865b04a5d4c6b10d92f8783b51b0b486f55cf79",
+        "name": "Warehouse 4",
+        "faction": "scav",
+        "x": 341.57,
+        "y": 3.55,
+        "z": -25.85
+      },
+      {
+        "id": "457b313c6ca6a631ca127134e6ecfde3b6cbc1a1",
+        "name": "Boiler Room Basement (Co-op)",
+        "faction": "shared",
+        "x": 106.97,
+        "y": -4.71,
+        "z": -43.62
+      },
+      {
+        "id": "1dd5cede4fa747d279b076872c45fc59a4c3b916",
+        "name": "Railroad Passage (Flare)",
+        "faction": "pmc",
+        "x": 140.63,
+        "y": 3.75,
+        "z": -322.83
+      },
+      {
+        "id": "74840d2d5d9c332e466148e94be1ab4ef0fb3ac4",
+        "name": "Railroad to Reserve",
+        "faction": "scav",
+        "x": 489.06,
+        "y": 3.95,
+        "z": 221.39
+      },
+      {
+        "id": "bf421e259c2e851b159401432318bcca326b16d5",
+        "name": "Railroad to Port",
+        "faction": "scav",
+        "x": -149.11,
+        "y": -0.63,
+        "z": 46.68
+      },
+      {
+        "id": "0eedf7dfd9db21b60e216ebccbf52271a06cddf6",
+        "name": "Gate Near Medblock",
+        "faction": "scav",
+        "x": 62.26,
+        "y": 2.71,
+        "z": -174.48
+      },
+      {
+        "id": "3f7e27d7bae8ffb6e3004af071b18bf0e7d896b8",
+        "name": "ZB-1013",
+        "faction": "pmc",
+        "x": 200.98,
+        "y": -1.15,
+        "z": -153.09
+      },
+      {
+        "id": "59c2c12e375a1b45a8e5ac1a32c5581b593aa4df",
+        "name": "ZB-1011",
+        "faction": "pmc",
+        "x": 621.5,
+        "y": -2.07,
+        "z": -126.48
+      },
+      {
+        "id": "46979e6dd937e83470b013382282919388a07f8c",
+        "name": "Railroad to Tarkov",
+        "faction": "scav",
+        "x": -153.36,
+        "y": 2.51,
+        "z": -217.71
+      },
+      {
+        "id": "973dfce3d353b26fe9b3e9373bd4536d26fffc05",
+        "name": "Reserve Checkpoint",
+        "faction": "scav",
+        "x": 644.88,
+        "y": 2.4,
+        "z": 126.87
+      },
+      {
+        "id": "f4cdf3dbe54ef647a2a798266a39f1761f871b96",
+        "name": "Trailer Park",
+        "faction": "pmc",
+        "x": -316.05,
+        "y": -1.72,
+        "z": -233.13
+      },
+      {
+        "id": "fed921b46204418ef8fa0174468c6886e91325c4",
+        "name": "Dorms V-Ex",
+        "faction": "pmc",
+        "x": 181.08,
+        "y": -0.71,
+        "z": 213.25
+      },
+      {
+        "id": "c936f6e98a38c78963a308892b708474c54f4718",
+        "name": "Old Gas Station",
+        "faction": "pmc",
+        "x": 310.39,
+        "y": -1.63,
+        "z": -174.12
+      },
+      {
+        "id": "500734adcba6b80cc42b3ca3f4884f89aceffca0",
+        "name": "Passage Between Rocks",
+        "faction": "scav",
+        "x": 539.39,
+        "y": 11.82,
+        "z": 200.34
+      },
+      {
+        "id": "f57705238de721e427d8ea262f7226f804e88726",
+        "name": "ZB-1011",
+        "faction": "scav",
+        "x": 625.57,
+        "y": -2.72,
+        "z": -127.71
+      },
+      {
+        "id": "c1e0123c42bbd048096fffbe5c98fa28e866680b",
+        "name": "Smugglers' Boat",
+        "faction": "pmc",
+        "x": -41.51,
+        "y": -12.63,
+        "z": 122.67
+      },
+      {
+        "id": "f3f0171d1c8396a152e319f372c4e9d9df120e73",
+        "name": "Trailer Park",
+        "faction": "scav",
+        "x": -315.79,
+        "y": 2.55,
+        "z": -231.76
+      },
+      {
+        "id": "cdae9cc1c431a141431e9022a901eaaa70ef67ea",
+        "name": "Smugglers' Bunker (ZB-1012)",
+        "faction": "pmc",
+        "x": 462.47,
+        "y": -1.46,
+        "z": -112.25
+      }
+    ],
+    "transits": [
+      {
+        "id": "9",
+        "name": "Transit to Reserve",
+        "toMap": "Reserve",
+        "x": 650.64,
+        "y": 1.59,
+        "z": 124.94
+      },
+      {
+        "id": "10",
+        "name": "Transit to Factory",
+        "toMap": "Factory",
+        "x": 354.31,
+        "y": 2.31,
+        "z": -190.1
+      },
+      {
+        "id": "11",
+        "name": "Transit to Interchange",
+        "toMap": "Interchange",
+        "x": -334.22,
+        "y": 2.11,
+        "z": -211.95
+      },
+      {
+        "id": "42",
+        "name": "Transit to Shoreline",
+        "toMap": "Shoreline",
+        "x": 20.94,
+        "y": -0.33,
+        "z": 139.61
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Customs.svg"
+  },
+  {
+    "id": "shoreline",
+    "name": "Shoreline",
+    "image": "/maps/shoreline.svg",
+    "isVectorSvg": true,
+    "width": 1559.57,
+    "height": 1032.49,
+    "bounds": {
+      "minX": -1056,
+      "maxX": 504,
+      "minZ": -415,
+      "maxZ": 618
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Third_Floor",
+        "default": false
+      },
+      {
+        "name": "Underground",
+        "svgLayer": "Underground_Level",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": -258.2,
+        "z": -71.2,
+        "text": "Resort",
+        "rotation": 0,
+        "size": 100
+      },
+      {
+        "x": -215.8,
+        "z": 178.4,
+        "text": "Power Station",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -189.3,
+        "z": 420,
+        "text": "Gas Station",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -496,
+        "z": 257,
+        "text": "Weather Station",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -708.9,
+        "z": 93.91,
+        "text": "Radio Tower",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 326,
+        "z": -118.5,
+        "text": "Swamp",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 418.4,
+        "z": 118,
+        "text": "Village",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 288,
+        "z": 144,
+        "text": "Cabins",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 128,
+        "z": 93,
+        "text": "Cottages",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -355,
+        "z": 188,
+        "text": "Tank Bridge",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -338.6,
+        "z": 525,
+        "text": "Pier",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 216,
+        "z": 424,
+        "text": "Scav Island",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -96,
+        "z": -6,
+        "text": "Bus Stop",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 52,
+        "z": 134,
+        "text": "Construction",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -153,
+        "z": -290,
+        "text": "Bunker",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -625,
+        "z": 484,
+        "text": "Crane",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -622,
+        "z": -202,
+        "text": "Scav Farm",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -171,
+        "z": -83,
+        "text": "West Wing",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -329,
+        "z": -83,
+        "text": "East Wing",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -252,
+        "z": -146,
+        "text": "Admin",
+        "rotation": 0,
+        "size": 70
+      }
+    ],
+    "extracts": [
+      {
+        "id": "f7da3681df4ae3bd7b3d5ba0e0f960dc1722d23f",
+        "name": "Climber's Trail",
+        "faction": "pmc",
+        "x": -214.3,
+        "y": -1,
+        "z": -361.8
+      },
+      {
+        "id": "3475b9df1bf661d3c746ff1a1a8493bae828b939",
+        "name": "Admin Basement",
+        "faction": "scav",
+        "x": -256.87,
+        "y": -7.71,
+        "z": -149.78
+      },
+      {
+        "id": "cf857a4cc48ed3c8c6dd27f7d55d6348ffbdbc68",
+        "name": "Tunnel",
+        "faction": "pmc",
+        "x": 376.36,
+        "y": -55.94,
+        "z": 319.25
+      },
+      {
+        "id": "fd880bdc668a7a177b5f2eedde4b40a9661e68b1",
+        "name": "Rock Passage",
+        "faction": "pmc",
+        "x": -200.8,
+        "y": -13.35,
+        "z": -358.34
+      },
+      {
+        "id": "566161efb75d27f6347b9d0f610cd423dcdf319f",
+        "name": "Lighthouse",
+        "faction": "scav",
+        "x": -458.15,
+        "y": -54.29,
+        "z": 567.29
+      },
+      {
+        "id": "40f2f8a82926d016855443fba325070fa8b5dafb",
+        "name": "Smugglers' Path (Co-op)",
+        "faction": "shared",
+        "x": -729.4,
+        "y": -26,
+        "z": -255.1
+      },
+      {
+        "id": "9daba46bc5e06708a54c6274678e34e6bf13de12",
+        "name": "Svetliy Dead End",
+        "faction": "scav",
+        "x": 461.36,
+        "y": -52.83,
+        "z": 120.6
+      },
+      {
+        "id": "ef41c42e56e8f67e5835245dd4f66c4ed8684db9",
+        "name": "Path to Lighthouse",
+        "faction": "pmc",
+        "x": 448.9,
+        "y": -44.7,
+        "z": -254.6
+      },
+      {
+        "id": "aa2c447aa7f49a1795efd56aad7ef0670888425f",
+        "name": "Ruined Road",
+        "faction": "scav",
+        "x": 366.62,
+        "y": -61.13,
+        "z": 332.51
+      },
+      {
+        "id": "818e7812793c8e47a09c62f670ae189c8bd61901",
+        "name": "CCP Temporary",
+        "faction": "pmc",
+        "x": -855.85,
+        "y": -59.44,
+        "z": 476.82
+      },
+      {
+        "id": "95406652decb52abdd763626e88024931990da7d",
+        "name": "Road to Customs",
+        "faction": "scav",
+        "x": -859.05,
+        "y": -42.07,
+        "z": 0.49
+      },
+      {
+        "id": "a048afd75fd279f62ee3da4fb0f38c42d8b7a934",
+        "name": "East Wing Gym Entrance",
+        "faction": "scav",
+        "x": -296.95,
+        "y": -6.63,
+        "z": -100.89
+      },
+      {
+        "id": "a302bfd6b8b040202ce873db7386f930318c3f0b",
+        "name": "UN Checkpoint",
+        "faction": "pmc",
+        "x": -859.05,
+        "y": -42.07,
+        "z": 0.49
+      },
+      {
+        "id": "04d0f85f6abb2d77d803449be6918c26efc58478",
+        "name": "Railway Bridge",
+        "faction": "pmc",
+        "x": -1025.05,
+        "y": -60.79,
+        "z": 297.65
+      },
+      {
+        "id": "1c7d8b060c38232059ce879b560a5979d12d7239",
+        "name": "Ruined House Fence",
+        "faction": "scav",
+        "x": 477.78,
+        "y": -51.55,
+        "z": -66.83
+      },
+      {
+        "id": "aef6de6ce5e7c898a2a6a65c4433e683f4e06baa",
+        "name": "Pier Boat",
+        "faction": "pmc",
+        "x": -335.89,
+        "y": -66.12,
+        "z": 564.14
+      },
+      {
+        "id": "e9f00531aa0d2933a41d4a6c8446a952736b304d",
+        "name": "Mountain Bunker",
+        "faction": "pmc",
+        "x": -390.96,
+        "y": -2.55,
+        "z": -385.72
+      },
+      {
+        "id": "1dc6fca97ac062b2363fe53479748fb0bc6e2d6b",
+        "name": "Road to North V-Ex",
+        "faction": "pmc",
+        "x": -543.13,
+        "y": -16.97,
+        "z": -378.59
+      },
+      {
+        "id": "eeddbe9a8476361059a69eab4c0deeadac93ab5c",
+        "name": "Cliff Descent",
+        "faction": "pmc",
+        "x": -196.08,
+        "y": -10.27,
+        "z": -360.04
+      }
+    ],
+    "transits": [
+      {
+        "id": "24",
+        "name": "Transit to Lighthouse",
+        "toMap": "Lighthouse",
+        "x": 416.78,
+        "y": -56.06,
+        "z": -214.15
+      },
+      {
+        "id": "25",
+        "name": "Transit to Terminal",
+        "toMap": "Terminal",
+        "x": -965.56,
+        "y": -57.48,
+        "z": 373.79
+      },
+      {
+        "id": "43",
+        "name": "Transit to Labyrinth?",
+        "toMap": "The Labyrinth",
+        "x": -195.13,
+        "y": -9.83,
+        "z": -82.93
+      },
+      {
+        "id": "51",
+        "name": "Transit to Icebreaker",
+        "toMap": "Icebreaker",
+        "x": -315.7,
+        "y": -63.66,
+        "z": 525.71
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Shoreline.svg"
+  },
+  {
+    "id": "woods",
+    "name": "Woods",
+    "image": "/maps/woods.svg",
+    "isVectorSvg": true,
+    "width": 1472.79,
+    "height": 1420.6,
+    "bounds": {
+      "minX": -761,
+      "maxX": 646,
+      "minZ": -914,
+      "maxZ": 442
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      }
+    ],
+    "labels": [
+      {
+        "x": 10,
+        "z": -3,
+        "text": "Sawmill",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -485,
+        "z": -390,
+        "text": "Scav Town",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -517,
+        "z": -210,
+        "text": "Old Sawmill",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -80,
+        "z": -680,
+        "text": "Cultist Village",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 290,
+        "z": -475,
+        "text": "USEC Camp",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -188,
+        "z": 235,
+        "text": "Military Camp",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -5,
+        "z": -515,
+        "text": "Ponds",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -252,
+        "z": -37,
+        "text": "Crash Site",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 239,
+        "z": -65,
+        "text": "Checkpoint",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 244,
+        "z": 125,
+        "text": "Shack",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -16,
+        "z": -122,
+        "text": "Lumber",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -3,
+        "z": -74,
+        "text": "Cabins",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -234,
+        "z": 357,
+        "text": "Bus Stop",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -327,
+        "z": 19,
+        "text": "Jaeger's Camp",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 85,
+        "z": -147,
+        "text": "Sniper Rock",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 200,
+        "z": -606,
+        "text": "Convoy",
+        "rotation": 0,
+        "size": 70
+      }
+    ],
+    "extracts": [
+      {
+        "id": "66f71d2b38d7af05a0fa888343dda2d5df97b314",
+        "name": "ZB-016",
+        "faction": "pmc",
+        "x": -389.16,
+        "y": 4.15,
+        "z": 11.04
+      },
+      {
+        "id": "bd8c86edf705cfb2bd02f8ccc95e64ed3450760c",
+        "name": "UN Roadblock South",
+        "faction": "scav",
+        "x": -535.24,
+        "y": 1.43,
+        "z": 287.05
+      },
+      {
+        "id": "beefde059ae2d331c8d568066518e0293ff9da59",
+        "name": "Old Railway Depot",
+        "faction": "scav",
+        "x": -517.93,
+        "y": 10.67,
+        "z": 149.19
+      },
+      {
+        "id": "3e64a0665e093dac84499dc50e2768684e8bd508",
+        "name": "Scav House",
+        "faction": "scav",
+        "x": 413.69,
+        "y": -12.56,
+        "z": 242.17
+      },
+      {
+        "id": "6363090af9e0ab1a3d0f7154ea89e1c1c362e30d",
+        "name": "Eastern Rocks",
+        "faction": "scav",
+        "x": -509.36,
+        "y": 23.99,
+        "z": -35.33
+      },
+      {
+        "id": "7692ab53faec4d1c375212a2bca01796de7c4cdb",
+        "name": "Mountain Stash",
+        "faction": "scav",
+        "x": -210.33,
+        "y": 31.47,
+        "z": -213.5
+      },
+      {
+        "id": "d71465c84357271657810c0395fd1e69b7636e4a",
+        "name": "Power Line Passage (Flare)",
+        "faction": "pmc",
+        "x": 573.99,
+        "y": -1.75,
+        "z": -85.26
+      },
+      {
+        "id": "5e2529edb827c041cb4198afb28b8c1ded6eace9",
+        "name": "Outskirts",
+        "faction": "pmc",
+        "x": 349.04,
+        "y": -9.15,
+        "z": 358.58
+      },
+      {
+        "id": "bd8c86edf705cfb2bd02f8ccc95e64ed3450760c",
+        "name": "UN Roadblock South",
+        "faction": "pmc",
+        "x": -536.12,
+        "y": 1.68,
+        "z": 286.77
+      },
+      {
+        "id": "dc49f6444b7e835b4cfb2589e1df68a21a9bf3c9",
+        "name": "Scav Bunker",
+        "faction": "scav",
+        "x": 220.43,
+        "y": 20.54,
+        "z": -705.8
+      },
+      {
+        "id": "b38ddc0bb3e976a7c1aae719eec1fdab83369da7",
+        "name": "RUAF Roadblock",
+        "faction": "scav",
+        "x": -142.25,
+        "y": 0.97,
+        "z": 422.4
+      },
+      {
+        "id": "5e2529edb827c041cb4198afb28b8c1ded6eace9",
+        "name": "Outskirts",
+        "faction": "scav",
+        "x": 347.16,
+        "y": -11.15,
+        "z": 360.07
+      },
+      {
+        "id": "69c8400dbe1a154ddc5a4617d3ae2053239f4f33",
+        "name": "RUAF Gate",
+        "faction": "pmc",
+        "x": -142.5,
+        "y": -2.37,
+        "z": 447.58
+      },
+      {
+        "id": "c89cb6207811316f70945ed1de3e5e0d9f8cfc96",
+        "name": "ZB-014",
+        "faction": "pmc",
+        "x": 447.24,
+        "y": -13.46,
+        "z": 57.46
+      },
+      {
+        "id": "495bcac9e8a677cef40194ea3c57d65f2c4276d9",
+        "name": "Dead Man's Place",
+        "faction": "scav",
+        "x": 195.55,
+        "y": -16.69,
+        "z": 259.21
+      },
+      {
+        "id": "ab12f6c1f417aae2de34a55560d4be3ff5f7c309",
+        "name": "Friendship Bridge (Co-Op)",
+        "faction": "shared",
+        "x": 93.17,
+        "y": 16.57,
+        "z": -843.98
+      },
+      {
+        "id": "b6371d7a90e044c79df5dbc651983ddabbc9b2bf",
+        "name": "Boat",
+        "faction": "scav",
+        "x": 176.64,
+        "y": -20.72,
+        "z": 215.86
+      },
+      {
+        "id": "5c838439af24f720bd7b8b6abcb2ded710bcaba0",
+        "name": "Railway Bridge to Tarkov",
+        "faction": "pmc",
+        "x": -730.43,
+        "y": 8.7,
+        "z": 129.32
+      },
+      {
+        "id": "edceeaccf9cb0f6c3fd47c0e5625f4cdd2f49e9e",
+        "name": "UN Roadblock North",
+        "faction": "pmc",
+        "x": -557.32,
+        "y": 9.32,
+        "z": -67.05
+      },
+      {
+        "id": "010b98a982808abfba6d5419a3705cbe05409de1",
+        "name": "Bridge V-Ex",
+        "faction": "pmc",
+        "x": -485.33,
+        "y": 15.58,
+        "z": -504.06
+      }
+    ],
+    "transits": [
+      {
+        "id": "15",
+        "name": "Transit to Factory",
+        "toMap": "Factory",
+        "x": -362.05,
+        "y": 1.28,
+        "z": 361.18
+      },
+      {
+        "id": "16",
+        "name": "Transit to Reserve",
+        "toMap": "Reserve",
+        "x": 254.29,
+        "y": -8.71,
+        "z": 362.62
+      },
+      {
+        "id": "17",
+        "name": "Transit to Lighthouse",
+        "toMap": "Lighthouse",
+        "x": 496.04,
+        "y": -16.73,
+        "z": 348.29
+      },
+      {
+        "id": "41",
+        "name": "Transit to Customs",
+        "toMap": "Customs",
+        "x": -150.37,
+        "y": 1.11,
+        "z": 403.41
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Woods.svg"
+  },
+  {
+    "id": "interchange",
+    "name": "Interchange",
+    "image": "/maps/interchange.svg",
+    "isVectorSvg": true,
+    "width": 1127.69,
+    "height": 947.03,
+    "bounds": {
+      "minX": -433,
+      "maxX": 598,
+      "minZ": -442,
+      "maxZ": 426
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "First_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": -186.4,
+        "z": -318.7,
+        "text": "Power Station",
+        "rotation": 0,
+        "size": 100
+      },
+      {
+        "x": 155,
+        "z": -253,
+        "text": "Go Kart",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 158,
+        "z": -78.5,
+        "text": "Four Camp",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 68.2,
+        "z": 312.9,
+        "text": "Cargo Containers",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -260.2,
+        "z": 123.8,
+        "text": "Wall Break",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -175.5,
+        "z": 145.1,
+        "text": "Ramps",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 202.3,
+        "z": 219.4,
+        "text": "Oli Tower",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 46.5,
+        "z": -358.5,
+        "text": "Idea Tower",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 263.2,
+        "z": -11.1,
+        "text": "Scav Camp",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 373.5,
+        "z": -391.2,
+        "text": "Highway Construction",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 33,
+        "z": -222,
+        "text": "Garage A",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 47,
+        "z": -112,
+        "text": "Garage B",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 0,
+        "z": 47,
+        "text": "Garage C",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 20,
+        "z": 138,
+        "text": "Garage D",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -34,
+        "z": -235,
+        "text": "IDEA",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -115,
+        "z": -45,
+        "text": "Goshan",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -28,
+        "z": 140,
+        "text": "OLI",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 87,
+        "z": -165,
+        "text": "Nortex",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 60,
+        "z": -152,
+        "text": "TRend",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 69.5,
+        "z": -134,
+        "text": "Mode7",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 19,
+        "z": -129,
+        "text": "TTS",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -38,
+        "z": -129,
+        "text": "Book Store",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 91,
+        "z": -119,
+        "text": "Dino Clothes",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 18,
+        "z": -103,
+        "text": "EMERCOM",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -28,
+        "z": -103,
+        "text": "Kostin",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -65,
+        "z": -103,
+        "text": "Bizarro",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 92,
+        "z": -87,
+        "text": "Spiel",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -18,
+        "z": -87,
+        "text": "Voyage",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 57,
+        "z": -66,
+        "text": "Viking",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 13,
+        "z": -66,
+        "text": "Mantis",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -18,
+        "z": -72,
+        "text": "German",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 57,
+        "z": -32,
+        "text": "The National",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 13,
+        "z": -32,
+        "text": "Brutal",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -18,
+        "z": -25,
+        "text": "Kiba",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -34,
+        "z": -20,
+        "text": "Pretty Lights",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 92,
+        "z": -18,
+        "text": "Telespot",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 62,
+        "z": -12,
+        "text": "Revis",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 19,
+        "z": -6,
+        "text": "ADIK",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -28,
+        "z": 0.5,
+        "text": "Generic",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 92,
+        "z": 15,
+        "text": "Top Brand",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 61,
+        "z": 15,
+        "text": "Sports",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 70,
+        "z": 32,
+        "text": "Yushka",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 19.5,
+        "z": 26,
+        "text": "Rasmussen",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -37,
+        "z": 26,
+        "text": "Avokado",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 91,
+        "z": 55,
+        "text": "Boots 4 Life",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 61,
+        "z": 50,
+        "text": "Texho",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 6,
+        "z": 49,
+        "text": "Dom",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 38,
+        "z": -170,
+        "text": "Father & Sons",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 69,
+        "z": -150,
+        "text": "Tarkovstar",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 26,
+        "z": -149,
+        "text": "Eastland",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 71,
+        "z": -130,
+        "text": "Arena",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 54,
+        "z": -128,
+        "text": "ТАРЗДРАВ",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 20,
+        "z": -128,
+        "text": "МЕБЕЛЬ МК",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 69,
+        "z": -116,
+        "text": "Intourist",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -27,
+        "z": -103,
+        "text": "Burger Spot",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 70,
+        "z": -94,
+        "text": "FCK",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 70,
+        "z": -87,
+        "text": "McDaniels",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 64,
+        "z": -69,
+        "text": "Tarducks",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 43,
+        "z": -69,
+        "text": "Coffee Joy",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 15,
+        "z": -74,
+        "text": "Jacob & Jacob",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -34,
+        "z": -79,
+        "text": "ПУШКИН",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 64,
+        "z": -34,
+        "text": "Sushi Huyushi",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -17,
+        "z": -32,
+        "text": "Underway",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 67,
+        "z": -23.5,
+        "text": "Burger House",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": -34,
+        "z": -24,
+        "text": "Philly Cute",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 67,
+        "z": -16,
+        "text": "Shiccos",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 17,
+        "z": 0,
+        "text": "МУЗЕЙ ИСТОРИИ",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 92,
+        "z": 17,
+        "text": "Papillon",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 58,
+        "z": 13,
+        "text": "ЗАКРЫТО НА РЕМОНТ",
+        "rotation": 0,
+        "size": 60
+      },
+      {
+        "x": 70,
+        "z": 27,
+        "text": "НА-СВЯЗИ",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 54,
+        "z": 24,
+        "text": "СКОРО ОТКРЫТИЕ",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 19,
+        "z": 26,
+        "text": "Figaro",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 71,
+        "z": 47,
+        "text": "АПТЕКА",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 53,
+        "z": 47,
+        "text": "SARA",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 26,
+        "z": 46,
+        "text": "Urban Clothes",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 91,
+        "z": 54,
+        "text": "TECHLIGHT",
+        "rotation": 0,
+        "size": 65
+      },
+      {
+        "x": 39,
+        "z": 67,
+        "text": "Fashion Store",
+        "rotation": 0,
+        "size": 65
+      }
+    ],
+    "extracts": [
+      {
+        "id": "4cf9e8c499daa3f18291b2fce601e6dd0be66882",
+        "name": "Railway Exfil",
+        "faction": "scav",
+        "x": 474.57,
+        "y": 19.92,
+        "z": -433.74
+      },
+      {
+        "id": "7bdf4ff52b59f4bb8d60cc0ec90a932596b0f6ac",
+        "name": "Saferoom Exfil",
+        "faction": "pmc",
+        "x": -47.73,
+        "y": 22.97,
+        "z": 44.06
+      },
+      {
+        "id": "714a00d27d6ac36ca35a714c54b5517b32373914",
+        "name": "Railway Exfil",
+        "faction": "pmc",
+        "x": 474.82,
+        "y": 20.92,
+        "z": -433.99
+      },
+      {
+        "id": "56bd754c4ce1864b212e908114bd6190940e01c2",
+        "name": "UN Checkpoint",
+        "faction": "pmc",
+        "x": -321.56,
+        "y": 22.45,
+        "z": 266.74
+      },
+      {
+        "id": "44bd9f5882e7a6044c3d6e15abb6560306575d96",
+        "name": "Scav Camp (Co-Op)",
+        "faction": "shared",
+        "x": -97.48,
+        "y": 18.12,
+        "z": -73.09
+      },
+      {
+        "id": "1e65f8bedbd9322074ae387892f0972883bdb794",
+        "name": "Path to River (Flare)",
+        "faction": "pmc",
+        "x": 613.9,
+        "y": 27.9,
+        "z": 71.3
+      },
+      {
+        "id": "f60ee7a996094e3a9c0cb1155a6e20558a4386db",
+        "name": "Emercom Checkpoint",
+        "faction": "scav",
+        "x": -321.56,
+        "y": 24.29,
+        "z": 266.74
+      },
+      {
+        "id": "12448fe61862391cd784b298a6c3081f24de39d6",
+        "name": "Power Station V-Ex",
+        "faction": "pmc",
+        "x": -302.89,
+        "y": 21.65,
+        "z": -367.73
+      },
+      {
+        "id": "9aa4d38482dc1996ba1f191e2f897e193e05f982",
+        "name": "Hole in the Fence",
+        "faction": "pmc",
+        "x": -219.92,
+        "y": 13.79,
+        "z": -37.02
+      }
+    ],
+    "transits": [
+      {
+        "id": "6",
+        "name": "Transit to Customs",
+        "toMap": "Customs",
+        "x": 280.26,
+        "y": 23.28,
+        "z": 435.08
+      },
+      {
+        "id": "7",
+        "name": "Transit to Streets of Tarkov",
+        "toMap": "Streets of Tarkov",
+        "x": 271.85,
+        "y": 24.1,
+        "z": -453.65
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Interchange.svg"
+  },
+  {
+    "id": "reserve",
+    "name": "Reserve",
+    "image": "/maps/reserve.svg",
+    "isVectorSvg": true,
+    "width": 827.29,
+    "height": 761.16,
+    "bounds": {
+      "minX": -303,
+      "maxX": 289,
+      "minZ": -274,
+      "maxZ": 272
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "Bunkers",
+        "svgLayer": "Bunkers",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": 28,
+        "z": -102,
+        "text": "K Buildings",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -25,
+        "z": 180,
+        "text": "White Queen",
+        "rotation": -15,
+        "size": 70
+      },
+      {
+        "x": -104,
+        "z": 93,
+        "text": "White Pawn",
+        "rotation": 14,
+        "size": 70
+      },
+      {
+        "x": -140,
+        "z": -14.5,
+        "text": "Black Bishop",
+        "rotation": 14,
+        "size": 70
+      },
+      {
+        "x": -67,
+        "z": -30,
+        "text": "White Bishop",
+        "rotation": 14,
+        "size": 70
+      },
+      {
+        "x": -49.5,
+        "z": 15.5,
+        "text": "White King",
+        "rotation": 14,
+        "size": 70
+      },
+      {
+        "x": 14.5,
+        "z": -10.8,
+        "text": "Black Knight",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 82.2,
+        "z": -30.2,
+        "text": "White Knight",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 149,
+        "z": -124,
+        "text": "White Rook",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 161,
+        "z": -149,
+        "text": "Train Station",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -165,
+        "z": 57,
+        "text": "Black Pawn",
+        "rotation": -75,
+        "size": 70
+      },
+      {
+        "x": 167,
+        "z": -222,
+        "text": "Barracks",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -220,
+        "z": -13,
+        "text": "E1 Bunkers",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 173,
+        "z": -3,
+        "text": "E2 Bunkers",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 80,
+        "z": -167,
+        "text": "д - Warehouse Bunkers",
+        "rotation": 14,
+        "size": 70
+      },
+      {
+        "x": 96,
+        "z": 30,
+        "text": "Garage",
+        "rotation": -75,
+        "size": 80
+      },
+      {
+        "x": 55.5,
+        "z": 60.6,
+        "text": "Mechanic",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 29.7,
+        "z": 29.5,
+        "text": "Gas Station",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -31,
+        "z": -150,
+        "text": "Shipping Yard",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -1,
+        "z": -71,
+        "text": "K1",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": 66,
+        "z": -90,
+        "text": "K2",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -5.5,
+        "z": -94,
+        "text": "K3",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": 60,
+        "z": -112,
+        "text": "K4",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -10.5,
+        "z": -115,
+        "text": "K5",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": 54,
+        "z": -132,
+        "text": "K6",
+        "rotation": 14,
+        "size": 80
+      },
+      {
+        "x": -8.5,
+        "z": 175,
+        "text": "Dome",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -120,
+        "z": 37,
+        "text": "Tarmac",
+        "rotation": 14,
+        "size": 80
+      }
+    ],
+    "extracts": [
+      {
+        "id": "bd1ef03f5270eb97daeb05b6e4f206895c17860d",
+        "name": "Armored Train",
+        "faction": "shared",
+        "x": 140.83,
+        "y": -3.92,
+        "z": -146.25
+      },
+      {
+        "id": "493cc117068458f12944b1b83710116395831e21",
+        "name": "Heating Pipe",
+        "faction": "scav",
+        "x": -35.26,
+        "y": -5.15,
+        "z": -180.12
+      },
+      {
+        "id": "1cef4b3cdf682c528a33c165f1e57fff82f7898e",
+        "name": "Exit to Woods",
+        "faction": "pmc",
+        "x": 36.53,
+        "y": -5.97,
+        "z": -221.56
+      },
+      {
+        "id": "4603ee6acd4e4873aadc865fc476e0c0e3b4c724",
+        "name": "Hole in the Wall by the Mountains",
+        "faction": "scav",
+        "x": -261.43,
+        "y": -6.34,
+        "z": 48.52
+      },
+      {
+        "id": "c22a209b9f46247ff2d5376595377db3908d53fa",
+        "name": "Cliff Descent",
+        "faction": "pmc",
+        "x": -9.24,
+        "y": 20.93,
+        "z": 208.43
+      },
+      {
+        "id": "78919c46c8d06b4ea7790a701b383e1cc0dda28e",
+        "name": "Sewer Manhole",
+        "faction": "shared",
+        "x": 40.18,
+        "y": -5.12,
+        "z": 76.45
+      },
+      {
+        "id": "b166214093a289801ff6e25389caabe8c83792a5",
+        "name": "D-2",
+        "faction": "pmc",
+        "x": -121.48,
+        "y": -17,
+        "z": 172.25
+      },
+      {
+        "id": "037fb35378864fe476e2b1bb8b6a613ee8ac7101",
+        "name": "Checkpoint Fence",
+        "faction": "scav",
+        "x": 61.97,
+        "y": -4.43,
+        "z": 134.31
+      },
+      {
+        "id": "819ea4a9c6d61f208739c3cf866c6a17c79b4707",
+        "name": "Bunker Hermetic Door",
+        "faction": "shared",
+        "x": 61.92,
+        "y": -5.26,
+        "z": -190.54
+      },
+      {
+        "id": "c5ec07b1e95683ea53288f219183662c035bc507",
+        "name": "Scav Lands (Co-Op)",
+        "faction": "shared",
+        "x": -127.9,
+        "y": -3.28,
+        "z": -142.59
+      },
+      {
+        "id": "3a5be2ffaa91dc56af778ea406023197d32b33c7",
+        "name": "Depot Hermetic Door",
+        "faction": "scav",
+        "x": 120.78,
+        "y": -10.27,
+        "z": -120.35
+      }
+    ],
+    "transits": [
+      {
+        "id": "18",
+        "name": "Transit to Customs",
+        "toMap": "Customs",
+        "x": -195.85,
+        "y": -4.54,
+        "z": -115.66
+      },
+      {
+        "id": "19",
+        "name": "Transit to Woods",
+        "toMap": "Woods",
+        "x": 215.99,
+        "y": -6.34,
+        "z": -202.36
+      },
+      {
+        "id": "20",
+        "name": "Transit to Lighthouse",
+        "toMap": "Lighthouse",
+        "x": 238.75,
+        "y": -6.25,
+        "z": -124.28
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Reserve.svg"
+  },
+  {
+    "id": "streets-of-tarkov",
+    "name": "Streets of Tarkov",
+    "image": "/maps/streets-of-tarkov.svg",
+    "isVectorSvg": true,
+    "width": 605.32,
+    "height": 831.58,
+    "bounds": {
+      "minX": -280,
+      "maxX": 323,
+      "minZ": -295,
+      "maxZ": 532
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Third_Floor",
+        "default": false
+      },
+      {
+        "name": "4th Floor",
+        "svgLayer": "Fourth_Floor",
+        "default": false
+      },
+      {
+        "name": "5th Floor",
+        "svgLayer": "Fifth_Floor",
+        "default": false
+      },
+      {
+        "name": "Underground",
+        "svgLayer": "Underground_Level",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": 9,
+        "z": 308,
+        "text": "Primorsky Ave.",
+        "rotation": -90,
+        "size": 80
+      },
+      {
+        "x": 9,
+        "z": 104,
+        "text": "Primorsky Ave.",
+        "rotation": -90,
+        "size": 80
+      },
+      {
+        "x": 9,
+        "z": -80,
+        "text": "Primorsky Ave.",
+        "rotation": -90,
+        "size": 80
+      },
+      {
+        "x": 125,
+        "z": 10,
+        "text": "Kilmov St.",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -104,
+        "z": 28,
+        "text": "Kilmov St.",
+        "rotation": 10,
+        "size": 80
+      },
+      {
+        "x": -125,
+        "z": 210,
+        "text": "Nikitskaya St.",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -112,
+        "z": 361,
+        "text": "Verhnyaya St.",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -200,
+        "z": 290,
+        "text": "Malevecha St.",
+        "rotation": -64,
+        "size": 80
+      },
+      {
+        "x": 111,
+        "z": 251,
+        "text": "Chekannaya St.",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -101,
+        "z": 441,
+        "text": "Nizhnyaya St.",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 174,
+        "z": 430,
+        "text": "Razvedchikov St.",
+        "rotation": -30,
+        "size": 80
+      },
+      {
+        "x": 140,
+        "z": 150,
+        "text": "Zmejskij Alley",
+        "rotation": -68,
+        "size": 80
+      },
+      {
+        "x": 232,
+        "z": 100,
+        "text": "Kamchatskaya St.",
+        "rotation": -90,
+        "size": 80
+      },
+      {
+        "x": -128,
+        "z": -35,
+        "text": "Kilmov Shopping Mall",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -45,
+        "z": -52,
+        "text": "Beluga",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 99,
+        "z": -71,
+        "text": "Cardinal Apartments",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 230,
+        "z": 295,
+        "text": "Construction",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 66,
+        "z": 305,
+        "text": "Lexos",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 140,
+        "z": 300,
+        "text": "Sparja Grocery",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -175,
+        "z": 400,
+        "text": "Cinema",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -218,
+        "z": 135,
+        "text": "Shestyorochka",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": -35,
+        "z": 64,
+        "text": "Pinewood Hotel",
+        "rotation": 0,
+        "size": 90
+      },
+      {
+        "x": 65,
+        "z": 398,
+        "text": "Teppakot / Koener",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 140,
+        "z": 362,
+        "text": "Concordia",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 89,
+        "z": -20,
+        "text": "Cardinal Bank",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 239,
+        "z": -60,
+        "text": "LERM Expo",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -64,
+        "z": 166,
+        "text": "Sparja Express",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -30,
+        "z": 138,
+        "text": "Burger Spot",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 42,
+        "z": 97,
+        "text": "Post Office",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 42,
+        "z": 160,
+        "text": "Pharmacy 1",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -173,
+        "z": 226,
+        "text": "Office",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -197,
+        "z": 340,
+        "text": "Corner Restaurant",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -43,
+        "z": 335,
+        "text": "Pharmacy 2",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 90,
+        "z": -277,
+        "text": "Pharmacy 3",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 67,
+        "z": 230,
+        "text": "Tarbank",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 211,
+        "z": 129,
+        "text": "School",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 222,
+        "z": 173,
+        "text": "Vet Clinic",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -212,
+        "z": 300,
+        "text": "Hive",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -223,
+        "z": 279,
+        "text": "Family Market",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -200,
+        "z": 248,
+        "text": "Marked Hotel",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -175,
+        "z": 297,
+        "text": "South Hotel",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -119,
+        "z": 287,
+        "text": "Abandon Factory",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -80,
+        "z": 235,
+        "text": "Diner",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -13,
+        "z": 244,
+        "text": "Primorskij 49",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 39,
+        "z": 230,
+        "text": "Prestigio Cafe",
+        "rotation": -45,
+        "size": 60
+      },
+      {
+        "x": -70,
+        "z": 343,
+        "text": "Bilbo Coffee",
+        "rotation": 0,
+        "size": 60
+      }
+    ],
+    "extracts": [
+      {
+        "id": "51cfcc623bcf29fa75c44fe4997e4b130ffbba34",
+        "name": "Collapsed Crane",
+        "faction": "pmc",
+        "x": 216.12,
+        "y": 3.44,
+        "z": 272.7
+      },
+      {
+        "id": "62268c2eccf21f2a38b8ad9c7a18fcdd470b6ff3",
+        "name": "Crash Site",
+        "faction": "pmc",
+        "x": 312.74,
+        "y": 6.8,
+        "z": 405.96
+      },
+      {
+        "id": "faaa78ad8ea79ae073fc497da44fedc3cc0364be",
+        "name": "Damaged House",
+        "faction": "pmc",
+        "x": -245.41,
+        "y": 6.17,
+        "z": 344.82
+      },
+      {
+        "id": "177bd2a8abcb68ca8d1964d6c5efdfeeb3f6abb8",
+        "name": "Cardinal Parking",
+        "faction": "scav",
+        "x": 104.84,
+        "y": 0.13,
+        "z": -161.17
+      },
+      {
+        "id": "b89e9f9cc4529c5ba4b2487c6a5331c694d0d22a",
+        "name": "Entrance to Catacombs",
+        "faction": "scav",
+        "x": -249.01,
+        "y": 2.57,
+        "z": 243.8
+      },
+      {
+        "id": "85a39576dc7f2aab49bf944f4f272464758d0e56",
+        "name": "Pinewood Basement (Co-Op)",
+        "faction": "shared",
+        "x": -114.28,
+        "y": -2.05,
+        "z": 64.88
+      },
+      {
+        "id": "9ab4ef82011a4ebdb53413d61c806c12d731ebd4",
+        "name": "Klimov Shopping Mall Exfil",
+        "faction": "scav",
+        "x": -163.82,
+        "y": 1.59,
+        "z": -5.66
+      },
+      {
+        "id": "321358e7c712157a0692f8212c0ce644a85d8d9a",
+        "name": "Stylobate Building Elevator",
+        "faction": "pmc",
+        "x": -44.74,
+        "y": 11.04,
+        "z": -72.15
+      },
+      {
+        "id": "d93214582e40ec0c37a7f55ba8777447f43e9b2f",
+        "name": "Klimov Street (Flare)",
+        "faction": "pmc",
+        "x": -263.41,
+        "y": 6.5,
+        "z": 43.19
+      },
+      {
+        "id": "91ef53b9da2e2c8d3dab3a51536d24d149af44c5",
+        "name": "Near Kamchatskaya Arch",
+        "faction": "scav",
+        "x": 259.57,
+        "y": -3.93,
+        "z": 48.72
+      },
+      {
+        "id": "dfe286a04cab0aa9063256c15fb11f9d1af61383",
+        "name": "Courtyard",
+        "faction": "pmc",
+        "x": -150.51,
+        "y": 2.55,
+        "z": 500.13
+      },
+      {
+        "id": "d40366cc1831e903e3c9ddb3a28063a7baa45a6a",
+        "name": "Ventilation Shaft",
+        "faction": "scav",
+        "x": -124.13,
+        "y": 3.11,
+        "z": 423.93
+      },
+      {
+        "id": "dd263ba81dc18be1d7e25f213b19481699c0a898",
+        "name": "UN Expo Checkpoint",
+        "faction": "pmc",
+        "x": 213.12,
+        "y": -0.74,
+        "z": -104.96
+      },
+      {
+        "id": "503af4b68570318227939024660b81dceb9f4794",
+        "name": "Smugglers' Basement",
+        "faction": "pmc",
+        "x": 75.99,
+        "y": -0.6,
+        "z": 50.01
+      },
+      {
+        "id": "6ba57e258ce3f2d026ef5aa22e2c8b046e427f2d",
+        "name": "Sewer River",
+        "faction": "pmc",
+        "x": -267.04,
+        "y": -1.53,
+        "z": 219.48
+      },
+      {
+        "id": "f44cf9cd1192e55035944c19fb2745c9c8c58692",
+        "name": "Scav Checkpoint",
+        "faction": "pmc",
+        "x": 211.34,
+        "y": -8.16,
+        "z": 82.31
+      },
+      {
+        "id": "e565f6d911f327638f03bdd00990cdd8585a4f80",
+        "name": "Primorsky Ave Taxi V-Ex",
+        "faction": "pmc",
+        "x": -2.19,
+        "y": 3.2,
+        "z": 461.23
+      },
+      {
+        "id": "1adaba531eb66eae1ef23896862a3681ed23a67f",
+        "name": "Sewer Manhole",
+        "faction": "scav",
+        "x": 276.11,
+        "y": 5.36,
+        "z": 345.39
+      },
+      {
+        "id": "238a87ecf9488888592df0fc488eb2ccd607d68f",
+        "name": "Basement Entrance",
+        "faction": "scav",
+        "x": -249.01,
+        "y": 2.57,
+        "z": 243.8
+      }
+    ],
+    "transits": [
+      {
+        "id": "3",
+        "name": "Transit to Ground Zero",
+        "toMap": "Ground Zero 21+",
+        "x": -258.04,
+        "y": 3.19,
+        "z": 104.69
+      },
+      {
+        "id": "4",
+        "name": "Transit to Interchange",
+        "toMap": "Interchange",
+        "x": 290.55,
+        "y": 4.39,
+        "z": 501.98
+      },
+      {
+        "id": "5",
+        "name": "Transit to The Lab",
+        "toMap": "The Lab (Dark)",
+        "x": 209.52,
+        "y": -7.38,
+        "z": 82.4
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/StreetsOfTarkov.svg"
+  },
+  {
+    "id": "lighthouse",
+    "name": "Lighthouse",
+    "image": "/maps/lighthouse.svg",
+    "isVectorSvg": true,
+    "width": 1059.38,
+    "height": 1722.95,
+    "bounds": {
+      "minX": -545,
+      "maxX": 515,
+      "minZ": -998,
+      "maxZ": 725
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      }
+    ],
+    "labels": [
+      {
+        "x": -30,
+        "z": -882,
+        "text": "Train Yard",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -120,
+        "z": -841,
+        "text": "Drug Lab",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -65,
+        "z": -600,
+        "text": "Water Treatment",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 40,
+        "z": -618,
+        "text": "Plant 1",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -97,
+        "z": -737,
+        "text": "Plant 2",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -189,
+        "z": -665,
+        "text": "Plant 3",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -182,
+        "z": -552,
+        "text": "Pipes",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 18,
+        "z": -453,
+        "text": "Gunner Nest",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -177,
+        "z": -356,
+        "text": "Island",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -278,
+        "z": -323,
+        "text": "Cabins",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -162,
+        "z": -225,
+        "text": "Cottages",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -55,
+        "z": -288,
+        "text": "Convenience",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -75,
+        "z": -284,
+        "text": "Red Brick",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -151,
+        "z": -243,
+        "text": "Hillside",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 125,
+        "z": -153,
+        "text": "Boathouses",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 62,
+        "z": -60,
+        "text": "Dead Tree",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 0,
+        "z": -188,
+        "text": "Construction",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -107,
+        "z": -53,
+        "text": "Pikes Peak Resort",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -133,
+        "z": 100,
+        "text": "Grand Chalet",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -70,
+        "z": 129,
+        "text": "Tennis Court",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 382,
+        "z": 496,
+        "text": "Lightkeeper Island",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -125,
+        "z": 296,
+        "text": "Crash Site",
+        "rotation": 0,
+        "size": 70
+      }
+    ],
+    "extracts": [
+      {
+        "id": "cc16b27f07697867c3afe8731a5323f8b6db7574",
+        "name": "Armored Train",
+        "faction": "shared",
+        "x": 6.27,
+        "y": 13.34,
+        "z": -869.48
+      },
+      {
+        "id": "73ce3c0b6f2e55c2d5d38132e4046244cb7ddcfa",
+        "name": "Southern Road",
+        "faction": "pmc",
+        "x": -295.8,
+        "y": 11.86,
+        "z": 420.6
+      },
+      {
+        "id": "aa9a937fb2c3c2d51fe21ab457ab0613ff5e2539",
+        "name": "Southern Road Landslide",
+        "faction": "scav",
+        "x": -281.3,
+        "y": 11.86,
+        "z": 420.8
+      },
+      {
+        "id": "29fc02598426cdcb78bf9e07e188680ce0e8730d",
+        "name": "Path to Shoreline",
+        "faction": "scav",
+        "x": -364.4,
+        "y": 28.76,
+        "z": -121.4
+      },
+      {
+        "id": "a2f8464f5b47a91fbc0ecf12e1183a8c4884d9b0",
+        "name": "Mountain Pass",
+        "faction": "pmc",
+        "x": -188.51,
+        "y": 41.31,
+        "z": -64.49
+      },
+      {
+        "id": "147a3f816c587f8c2b842160c6778185ac49c17d",
+        "name": "Passage by the Lake",
+        "faction": "pmc",
+        "x": -377.29,
+        "y": 27.19,
+        "z": -643.19
+      },
+      {
+        "id": "7abf70359636bf5dc3515359a3553cb0731d4f4e",
+        "name": "UN Checkpoint North",
+        "faction": "pmc",
+        "x": 114.67,
+        "y": 11.86,
+        "z": -989.46
+      },
+      {
+        "id": "3ab7031964d90e541d16b1307d2017f424518b49",
+        "name": "Hideout Under the Landing Stage",
+        "faction": "scav",
+        "x": 133.07,
+        "y": -0.47,
+        "z": 286.84
+      },
+      {
+        "id": "e2d5caeaeb8747a3182be5bfc98cad24892a2d00",
+        "name": "Scav Hideout at the Grotto",
+        "faction": "scav",
+        "x": 180.66,
+        "y": 1.18,
+        "z": -485.94
+      },
+      {
+        "id": "4d2faa68a953a89cc697348f947ef24d9a626380",
+        "name": "Industrial Zone Gates",
+        "faction": "scav",
+        "x": -152.56,
+        "y": 12.25,
+        "z": -794.1
+      },
+      {
+        "id": "2c1d67e0a46f41e0c268dce15848eb3722fae9ad",
+        "name": "Side Tunnel (Co-Op)",
+        "faction": "shared",
+        "x": -68.3,
+        "y": 6.83,
+        "z": 318.11
+      },
+      {
+        "id": "65541e3df26023e91dd4f156e6409ef06eb0027a",
+        "name": "Path to Shoreline",
+        "faction": "pmc",
+        "x": -364.4,
+        "y": 28.76,
+        "z": -121.4
+      }
+    ],
+    "transits": [
+      {
+        "id": "21",
+        "name": "Transit to Shoreline",
+        "toMap": "Shoreline",
+        "x": -338.35,
+        "y": 17.54,
+        "z": -165.53
+      },
+      {
+        "id": "22",
+        "name": "Transit to Reserve",
+        "toMap": "Reserve",
+        "x": -293.34,
+        "y": 15.3,
+        "z": -780.71
+      },
+      {
+        "id": "23",
+        "name": "Transit to Woods",
+        "toMap": "Woods",
+        "x": 110.59,
+        "y": 6.78,
+        "z": -962.8
+      },
+      {
+        "id": "51",
+        "name": "Transit to Icebreaker",
+        "toMap": "Icebreaker",
+        "x": 147.37,
+        "y": 0.3,
+        "z": -182.55
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Lighthouse.svg"
+  },
+  {
+    "id": "ground-zero",
+    "name": "Ground Zero",
+    "image": "/maps/ground-zero.svg",
+    "isVectorSvg": true,
+    "width": 348.93,
+    "height": 488.45,
+    "bounds": {
+      "minX": -99,
+      "maxX": 249,
+      "minZ": -124,
+      "maxZ": 364
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Third_Floor",
+        "default": false
+      },
+      {
+        "name": "Garage",
+        "svgLayer": "Underground_Level",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": -50,
+        "z": 0,
+        "text": "TerraGroup",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 150,
+        "z": 1,
+        "text": "Skyside",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 141,
+        "z": 142,
+        "text": "Fusion",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 14,
+        "z": 201,
+        "text": "Empire",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 115,
+        "z": 285,
+        "text": "Capital Insight",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 2,
+        "z": 324,
+        "text": "Nakatani",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 80,
+        "z": -118,
+        "text": "Elemental Global",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 115,
+        "z": 104,
+        "text": "Oasis",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 115,
+        "z": 30,
+        "text": "ASAP Winery",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 43,
+        "z": 150,
+        "text": "Tarbank",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 58,
+        "z": 234,
+        "text": "GAGRIN Hotel",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 97,
+        "z": 223,
+        "text": "M Showroom",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -13,
+        "z": 48,
+        "text": "Science Office",
+        "rotation": 0,
+        "size": 60
+      }
+    ],
+    "extracts": [
+      {
+        "id": "58b21021d80db728cd7db688a00677980593bf85",
+        "name": "Nakatani Basement Stairs",
+        "faction": "shared",
+        "x": -16.12,
+        "y": 14.76,
+        "z": 335.06
+      },
+      {
+        "id": "d36aaa1e0306978ca39f00edec5b4195bf7a57da",
+        "name": "Scav Checkpoint (Co-op)",
+        "faction": "shared",
+        "x": 25.22,
+        "y": 24.51,
+        "z": -79.54
+      },
+      {
+        "id": "c0be13ca1d5b12f54c2f615533bcb137d26a98ff",
+        "name": "Tartowers Sales Office",
+        "faction": "pmc",
+        "x": 190.8,
+        "y": 17.64,
+        "z": 133.39
+      },
+      {
+        "id": "b8427fbbffcf849ead5619fcc6c4d19225468f28",
+        "name": "Pinewood Basement (Co-Op)",
+        "faction": "shared",
+        "x": -113.71,
+        "y": -2.93,
+        "z": 65.63
+      },
+      {
+        "id": "22f281b913a76b31fe574b792b65c115fd8bb656",
+        "name": "Mira Ave (Flare)",
+        "faction": "pmc",
+        "x": 218.23,
+        "y": 17.99,
+        "z": -38.51
+      },
+      {
+        "id": "495c627fb5f7498fb7621bf193f16b74e1c952b9",
+        "name": "UN Roadblock South",
+        "faction": "pmc",
+        "x": -527.87,
+        "y": 1.68,
+        "z": 288.23
+      },
+      {
+        "id": "af20846a32f03fec90986c60eb732da7b87f72b0",
+        "name": "Emercom Checkpoint",
+        "faction": "shared",
+        "x": 151.63,
+        "y": 24.66,
+        "z": -97.46
+      },
+      {
+        "id": "47e9492ade77358f16b17e94f44e09fa50b82276",
+        "name": "Scav Bunker",
+        "faction": "scav",
+        "x": 220.43,
+        "y": 20.54,
+        "z": -705.8
+      },
+      {
+        "id": "e858220a780a95ffbb923225d7649aa134df8836",
+        "name": "Police Cordon V-Ex",
+        "faction": "pmc",
+        "x": -19.51,
+        "y": 23.71,
+        "z": 114.94
+      }
+    ],
+    "transits": [
+      {
+        "id": "1",
+        "name": "Transit to Streets of Tarkov",
+        "toMap": "Streets of Tarkov",
+        "x": 229.6,
+        "y": 16.99,
+        "z": 65.36
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/GroundZero.svg"
+  },
+  {
+    "id": "factory",
+    "name": "Factory",
+    "image": "/maps/factory.svg",
+    "isVectorSvg": true,
+    "width": 130.82,
+    "height": 141.23,
+    "bounds": {
+      "minX": -65.5,
+      "maxX": 77,
+      "minZ": -64.5,
+      "maxZ": 67.4
+    },
+    "coordinateRotation": 90,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Floor",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Floor",
+        "default": true
+      },
+      {
+        "name": "2nd Floor",
+        "svgLayer": "Second_Floor",
+        "default": false
+      },
+      {
+        "name": "3rd Floor",
+        "svgLayer": "Third_Floor",
+        "default": false
+      },
+      {
+        "name": "Tunnels",
+        "svgLayer": "Basement",
+        "default": false
+      }
+    ],
+    "labels": [
+      {
+        "x": 21,
+        "z": 39,
+        "text": "Office Building",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 15.5,
+        "z": 39,
+        "text": "Main Office",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 24.5,
+        "z": 39,
+        "text": "Breach Room",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 30.5,
+        "z": 39,
+        "text": "Locked Office",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 35,
+        "z": 39,
+        "text": "North Stairs",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 9,
+        "z": 39,
+        "text": "South Stairs",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 34,
+        "z": 26,
+        "text": "Sky Bridge",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 29.5,
+        "z": 17,
+        "text": "Connector",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 29,
+        "z": 41,
+        "text": "Locker Rooms",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 15,
+        "z": 41,
+        "text": "Sinks",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 20,
+        "z": 42,
+        "text": "Hole",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -3,
+        "z": 37,
+        "text": "Platform",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -21,
+        "z": 27,
+        "text": "Servers",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -18,
+        "z": -29,
+        "text": "Med Tent",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 4.5,
+        "z": 10.5,
+        "text": "Silos",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": 30,
+        "z": -8.5,
+        "text": "Heli Crash",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -1,
+        "z": 16,
+        "text": "Pit",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -2,
+        "z": -24.5,
+        "text": "Underground Stash",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -20.5,
+        "z": 23,
+        "text": "Scav Bunker",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": -18,
+        "z": 50,
+        "text": "Blue Containers",
+        "rotation": 0,
+        "size": 70
+      },
+      {
+        "x": -45.5,
+        "z": 61,
+        "text": "Wood Room",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 68.25,
+        "z": -20,
+        "text": "Glass Hall",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 56,
+        "z": 5,
+        "text": "Boilers",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 41,
+        "z": -11,
+        "text": "Pumping Station",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 44,
+        "z": -36,
+        "text": "East Halls",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 66,
+        "z": -42,
+        "text": "Forklifts",
+        "rotation": 0,
+        "size": 80
+      },
+      {
+        "x": 18,
+        "z": 4,
+        "text": "Rafters",
+        "rotation": 0,
+        "size": 70
+      }
+    ],
+    "extracts": [
+      {
+        "id": "4b93f765fc6e0b6379679b3c827074d4e57ff680",
+        "name": "Med Tent Gate",
+        "faction": "pmc",
+        "x": -17.53,
+        "y": 1.99,
+        "z": -61.27
+      },
+      {
+        "id": "f261d229a5b13a3292a4a49dced2a4949dfc342b",
+        "name": "Cellars",
+        "faction": "pmc",
+        "x": 73.89,
+        "y": -3.29,
+        "z": -29.08
+      },
+      {
+        "id": "f16ce849a9d153a8813b6bf6a049d530f1cc44c2",
+        "name": "Gate 3",
+        "faction": "scav",
+        "x": 58.71,
+        "y": 1.59,
+        "z": 60.87
+      },
+      {
+        "id": "f16ce849a9d153a8813b6bf6a049d530f1cc44c2",
+        "name": "Gate 3",
+        "faction": "pmc",
+        "x": 58.43,
+        "y": 3.17,
+        "z": 63.3
+      },
+      {
+        "id": "51efd2aabf8b603f7a5d54327aa3d8a94e22af6b",
+        "name": "Smugglers' Passage",
+        "faction": "pmc",
+        "x": 48.03,
+        "y": -1.61,
+        "z": -28.86
+      },
+      {
+        "id": "b1e817c36812ebf2a8b1ac141ca88449a0b0469c",
+        "name": "Courtyard Gate",
+        "faction": "pmc",
+        "x": 23.76,
+        "y": 1.36,
+        "z": 68.94
+      },
+      {
+        "id": "29b887a73725274d657c8a5366614b9b900387e2",
+        "name": "Camera Bunker Door",
+        "faction": "scav",
+        "x": -15.72,
+        "y": -1.65,
+        "z": 40.11
+      },
+      {
+        "id": "f3494ee4a96ff19ab2946746e7e15ba0d12871dc",
+        "name": "Gate 2",
+        "faction": "pmc",
+        "x": 44.89,
+        "y": 0.59,
+        "z": -53.48
+      },
+      {
+        "id": "1733510cd360e7a13af356612afad7214aae64e4",
+        "name": "Office Window",
+        "faction": "scav",
+        "x": 17.83,
+        "y": 8.73,
+        "z": 39.89
+      },
+      {
+        "id": "99c2f21880da0baf75d431a5f45b462fde2f79b1",
+        "name": "Gate 0",
+        "faction": "pmc",
+        "x": -63.67,
+        "y": 2.85,
+        "z": 55.88
+      }
+    ],
+    "transits": [
+      {
+        "id": "12",
+        "name": "Transit to Woods",
+        "toMap": "Woods",
+        "x": 24.36,
+        "y": 2.24,
+        "z": 60.22
+      },
+      {
+        "id": "13",
+        "name": "Transit to Customs",
+        "toMap": "Customs",
+        "x": 17.34,
+        "y": 0.58,
+        "z": -49.62
+      },
+      {
+        "id": "14",
+        "name": "Transit to The Lab",
+        "toMap": "The Lab (Dark)",
+        "x": -27.01,
+        "y": -3.09,
+        "z": -42.75
+      }
+    ],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Factory.svg"
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "image": "/maps/terminal.svg",
+    "isVectorSvg": true,
+    "width": 887.7,
+    "height": 1043.96,
+    "bounds": {
+      "minX": -433,
+      "maxX": 463,
+      "minZ": -580,
+      "maxZ": 475
+    },
+    "coordinateRotation": 180,
+    "yawOffset": 0,
+    "defaultLayer": "Ground_Level",
+    "layers": [
+      {
+        "name": "Ground",
+        "svgLayer": "Ground_Level",
+        "default": true
+      }
+    ],
+    "labels": [],
+    "extracts": [],
+    "transits": [],
+    "author": "Shebuka",
+    "source": "https://assets.tarkov.dev/maps/svg/Terminal.svg"
+  }
+]

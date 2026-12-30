@@ -30,7 +30,11 @@ function loadMaps(mapsDir, overrides = {}) {
     layers: Array.isArray(m.layers) ? m.layers.map((l) => ({ ...l })) : [],
     labels: Array.isArray(m.labels) ? m.labels.map((l) => ({ ...l })) : [],
     extracts: Array.isArray(m.extracts) ? m.extracts.map((e) => ({ ...e })) : [],
-    transits: Array.isArray(m.transits) ? m.transits.map((t) => ({ ...t })) : []
+    transits: Array.isArray(m.transits) ? m.transits.map((t) => ({ ...t })) : [],
+    bosses: Array.isArray(m.bosses) ? m.bosses.map((b) => ({ ...b })) : [],
+    hazards: Array.isArray(m.hazards) ? m.hazards.map((h) => ({ ...h })) : [],
+    switches: Array.isArray(m.switches) ? m.switches.map((s) => ({ ...s })) : [],
+    locks: Array.isArray(m.locks) ? m.locks.map((l) => ({ ...l })) : []
   }));
 
   const knownFiles = new Set(maps.map((m) => path.basename(m.image).toLowerCase()));

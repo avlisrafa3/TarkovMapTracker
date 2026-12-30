@@ -32,6 +32,7 @@ const LOCATION_RE = /\bLocation:\s*([a-z0-9_-]+)/i;
 const RAID_MODE_RE = /\bRaidMode:\s*([a-z0-9_-]+)/i;
 const GAME_STARTED_RE = /\|application\|GameStarted:/i;
 const RAID_ENDED_RE = /\|application\|(?:BEClient exit\b|GameStopped\b)/i;
+const SESSION_MODE_RE = /\|application\|Session mode:\s*([a-z0-9_-]+)/i;
 
 /**
  * Normalize an Escape from Tarkov internal location or scene preset name into our catalog map ID.
@@ -114,6 +115,18 @@ function parseLogLine(line) {
   if (RAID_ENDED_RE.test(line)) {
     return {
       type: 'raid_ended',
+      timestamp
+    };
+  }
+
+  // 5. Session mode (PvE vs PvP)
+  const sessionMatch = SESSION_MODE_RE.exec(line);
+  if (sessionMatch) {
+    const raw = sessionMatch[1].toLowerCase();
+    return {
+      type: 'session_mode',
+      mode: raw.includes('pve') ? 'pve' : 'pvp',
+      rawMode: sessionMatch[1],
       timestamp
     };
   }

@@ -88,9 +88,11 @@ class TarkovLogWatcher extends EventEmitter {
     this.lastMapSignalAt = 0;
     this.raidState = {
       phase: 'menu', // 'menu' | 'loading' | 'in_raid'
+      sessionMode: null, // 'pve' | 'pvp' | null
       mapId: null,
       rawLocation: null,
       raidMode: null,
+      startedAtMs: null,
       updatedAt: null
     };
     this.status = {
@@ -268,10 +270,12 @@ class TarkovLogWatcher extends EventEmitter {
 
       this.lastMapSignalAt = now;
       this.raidState = {
+        ...this.raidState,
         phase: 'loading',
         mapId: event.mapId,
         rawLocation: event.rawLocation,
         raidMode: event.raidMode || this.raidState.raidMode,
+        startedAtMs: null,
         updatedAt: event.timestamp
       };
 
@@ -284,9 +288,11 @@ class TarkovLogWatcher extends EventEmitter {
         this.emit('status', this.getStatus());
       }
     } else if (event.type === 'raid_started') {
+      const parsedTs = Date.parse(String(event.timestamp || '').replace(' ', 'T'));
       this.raidState = {
         ...this.raidState,
         phase: 'in_raid',
+        startedAtMs: Number.isFinite(parsedTs) ? parsedTs : Date.now(),
         updatedAt: event.timestamp
       };
       if (!isSeed) {
@@ -301,6 +307,7 @@ class TarkovLogWatcher extends EventEmitter {
         this.raidState = {
           ...this.raidState,
           phase: 'menu',
+          startedAtMs: null,
           updatedAt: event.timestamp
         };
         if (!isSeed) {
@@ -310,6 +317,15 @@ class TarkovLogWatcher extends EventEmitter {
           });
           this.emit('status', this.getStatus());
         }
+      }
+    } else if (event.type === 'session_mode') {
+      this.raidState = {
+        ...this.raidState,
+        sessionMode: event.mode,
+        updatedAt: event.timestamp
+      };
+      if (!isSeed) {
+        this.emit('status', this.getStatus());
       }
     }
   }

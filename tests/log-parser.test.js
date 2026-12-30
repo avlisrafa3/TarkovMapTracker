@@ -52,5 +52,13 @@ test('parses GameStarted and BEClient exit raid lifecycle events', () => {
   );
   assert.equal(ended.type, 'raid_ended');
 
+  const pve = parseLogLine('2026-12-26 13:19:15.587|1.4.0.0.49581|Info|application|Session mode: Pve');
+  assert.equal(pve.type, 'session_mode');
+  assert.equal(pve.mode, 'pve');
+
+  const pvp = parseLogLine('2026-12-26 13:14:52.657|1.4.0.0.49581|Info|application|Session mode: PvpSeason');
+  assert.equal(pvp.type, 'session_mode');
+  assert.equal(pvp.mode, 'pvp');
+
   assert.equal(parseLogLine('2026-12-26 14:00:00.000|1.4.0.0|Debug|application|GC::IncrementalSweep'), null);
 });

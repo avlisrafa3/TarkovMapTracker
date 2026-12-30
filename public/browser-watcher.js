@@ -110,6 +110,7 @@
   const RAID_MODE_RE = /\bRaidMode:\s*([a-z0-9_-]+)/i;
   const GAME_STARTED_RE = /\|application\|GameStarted:/i;
   const RAID_ENDED_RE = /\|application\|(?:BEClient exit\b|GameStopped\b)/i;
+  const SESSION_MODE_RE = /\|application\|Session mode:\s*([a-z0-9_-]+)/i;
 
   function mapInternalNameToId(rawName) {
     if (!rawName || typeof rawName !== 'string') return null;
@@ -152,6 +153,14 @@
 
     if (GAME_STARTED_RE.test(line)) return { type: 'raid_started', timestamp };
     if (RAID_ENDED_RE.test(line)) return { type: 'raid_ended', timestamp };
+    const sessionMatch = SESSION_MODE_RE.exec(line);
+    if (sessionMatch) {
+      return {
+        type: 'session_mode',
+        mode: sessionMatch[1].toLowerCase().includes('pve') ? 'pve' : 'pvp',
+        timestamp
+      };
+    }
     return null;
   }
 
@@ -416,9 +425,11 @@
       this.lastMapSignalAt = 0;
       this.raidState = {
         phase: 'menu',
+        sessionMode: null,
         mapId: null,
         rawLocation: null,
         raidMode: null,
+        startedAtMs: null,
         updatedAt: null
       };
       this.status = {
@@ -580,10 +591,12 @@
           now - this.lastMapSignalAt < 180000;
         this.lastMapSignalAt = now;
         this.raidState = {
+          ...this.raidState,
           phase: 'loading',
           mapId: event.mapId,
           rawLocation: event.rawLocation,
           raidMode: event.raidMode || this.raidState.raidMode,
+          startedAtMs: null,
           updatedAt: event.timestamp
         };
         if (!isSeed) {
@@ -591,19 +604,33 @@
           this.onStatus(this.getStatus());
         }
       } else if (event.type === 'raid_started') {
-        this.raidState = { ...this.raidState, phase: 'in_raid', updatedAt: event.timestamp };
+        const parsedTs = Date.parse(String(event.timestamp || '').replace(' ', 'T'));
+        this.raidState = {
+          ...this.raidState,
+          phase: 'in_raid',
+          startedAtMs: Number.isFinite(parsedTs) ? parsedTs : Date.now(),
+          updatedAt: event.timestamp
+        };
         if (!isSeed) {
           this.onRaidEvent({ ...event, raidState: { ...this.raidState } });
           this.onStatus(this.getStatus());
         }
       } else if (event.type === 'raid_ended') {
         if (this.raidState.phase === 'in_raid' || this.raidState.phase === 'loading') {
-          this.raidState = { ...this.raidState, phase: 'menu', updatedAt: event.timestamp };
+          this.raidState = {
+            ...this.raidState,
+            phase: 'menu',
+            startedAtMs: null,
+            updatedAt: event.timestamp
+          };
           if (!isSeed) {
             this.onRaidEvent({ ...event, raidState: { ...this.raidState } });
             this.onStatus(this.getStatus());
           }
         }
+      } else if (event.type === 'session_mode') {
+        this.raidState = { ...this.raidState, sessionMode: event.mode, updatedAt: event.timestamp };
+        if (!isSeed) this.onStatus(this.getStatus());
       }
     }
 

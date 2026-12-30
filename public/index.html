@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="topo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EFT Radar // Live Tactical Position Tracker</title>
-  <meta name="description" content="100% local Escape from Tarkov screenshot position tracker with high-detail vector maps. Runs privately in your browser with zero uploads." />
+  <title>EFT Radar // Dynamic PvE Tactical Map</title>
+  <meta name="description" content="Dynamic heading-up Escape from Tarkov PvE/PvP tactical map with Satellite & Vector layers, Boss spawns, Minefields, Keys, Extracts, Transits, and 100% local screenshot tracking." />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-viewport">
-    <!-- Full-bleed Leaflet Interactive Map -->
-    <div id="map"></div>
+    <!-- Rotating Full-Bleed Map Viewport -->
+    <div id="map-viewport-clip" class="map-viewport-clip">
+      <div id="map-rotator" class="map-rotator">
+        <div id="map"></div>
+      </div>
+    </div>
 
-    <!-- Floating Top Glass Command Dock -->
-    <header class="floating-topbar glass">
+    <!-- Top Tactical Command Bar -->
+    <header class="floating-topbar surface">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -23,90 +27,83 @@
         </div>
         <div class="brand-meta">
           <span class="brand-title">EFT RADAR</span>
-          <span class="brand-sub" id="mode-subtitle">LOCAL TELEMETRY</span>
+          <span class="brand-sub" id="mode-subtitle">DYNAMIC PVE HUD</span>
         </div>
       </div>
 
       <div class="divider"></div>
 
       <div class="map-picker">
-        <span class="micro-label">MAP</span>
         <select id="map-select" class="modern-select" aria-label="Select Tarkov Map"></select>
+      </div>
+
+      <!-- Satellite / Vector Map Style Toggle -->
+      <div class="segmented-control" role="group" aria-label="Map imagery mode">
+        <button id="btn-style-sat" class="seg-btn active" type="button" title="Real top-down in-game satellite aerial imagery">Satellite</button>
+        <button id="btn-style-vec" class="seg-btn" type="button" title="Crisp architectural vector map with indoor floor plans">Vector</button>
       </div>
 
       <div class="divider"></div>
 
+      <!-- Dynamic Orientation & Navigation Controls -->
       <div class="toolbar-actions">
-        <button id="btn-center" class="icon-btn" title="Center on player">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-          </svg>
-          <span>Center</span>
-        </button>
-
-        <button id="btn-fit" class="icon-btn" title="Fit entire map">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-          </svg>
-          <span>Fit</span>
-        </button>
-
-        <button id="btn-clear-trail" class="icon-btn" title="Clear breadcrumb trail">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
-          </svg>
-          <span>Clear</span>
-        </button>
-
-        <label class="chip-toggle" title="Show POI & street callouts">
-          <input type="checkbox" id="labels-toggle" checked />
-          <span class="chip-ui">Labels</span>
+        <label class="chip-toggle chip-accent" title="Dynamic Heading-Up GPS: automatically rotates the map so your in-game facing direction is always straight UP">
+          <input type="checkbox" id="heading-up-toggle" checked />
+          <span class="chip-ui">Heading-Up</span>
         </label>
 
-        <label class="chip-toggle" title="Show PMC, Scav & Co-op extracts">
-          <input type="checkbox" id="extracts-toggle" checked />
-          <span class="chip-ui">Exits</span>
-        </label>
+        <div class="rotate-group" title="Manual map rotation">
+          <button id="btn-rot-ccw" class="icon-btn icon-sm" type="button" title="Rotate map 90° left">↺</button>
+          <button id="btn-rot-north" class="icon-btn icon-sm" type="button" title="Reset map to North-Up (0°)">N</button>
+          <button id="btn-rot-cw" class="icon-btn icon-sm" type="button" title="Rotate map 90° right">↻</button>
+        </div>
 
-        <label class="chip-toggle chip-violet" title="Show map-to-map transit points">
-          <input type="checkbox" id="transits-toggle" checked />
-          <span class="chip-ui">Transits</span>
-        </label>
+        <button id="btn-center" class="icon-btn" type="button" title="Center on player">Center</button>
+        <button id="btn-fit" class="icon-btn" type="button" title="Fit entire map">Fit</button>
+        <button id="btn-clear-trail" class="icon-btn" type="button" title="Clear breadcrumb trail">Clear</button>
 
-        <label class="chip-toggle" title="Auto-pan map to latest player position">
+        <label class="chip-toggle" title="Auto-pan map to latest player ping">
           <input type="checkbox" id="follow-toggle" checked />
           <span class="chip-ui">Follow</span>
         </label>
 
-        <label class="chip-toggle chip-danger" title="Auto-delete processed coordinate screenshots">
+        <label class="chip-toggle chip-danger" title="Auto-delete processed raid screenshots">
           <input type="checkbox" id="header-autodelete-toggle" />
           <span class="chip-ui">Auto-Del</span>
         </label>
       </div>
 
       <div class="topbar-right">
-        <div id="raid-status" class="status-dot-pill muted-pill hidden" title="Detected Escape from Tarkov raid status from Logs">
+        <!-- PvE Raid Timer Pill (click to start/pause, double-click to reset) -->
+        <button id="raid-timer-btn" class="timer-pill" type="button" title="PvE Raid Timer — auto-starts from Logs or click to Start/Pause (right-click to Reset)">
+          <span class="timer-mode" id="session-mode-tag">PVE</span>
+          <span id="raid-timer-text" class="mono">45:00</span>
+        </button>
+
+        <div id="raid-status" class="status-dot-pill muted-pill hidden" title="Raid lifecycle status from Tarkov Logs">
           <span class="pulse-dot"></span>
           <span>MENU</span>
         </div>
+
         <div id="ws-status" class="status-dot-pill warn" title="Connection mode">
           <span class="pulse-dot"></span>
           <span>INIT</span>
         </div>
-        <div id="watcher-status" class="status-dot-pill warn" title="Folder watcher status">
+
+        <div id="watcher-status" class="status-dot-pill warn" title="Screenshots watcher status">
           <span class="pulse-dot"></span>
           <span>WATCH</span>
         </div>
-        <button id="btn-open-info" class="icon-btn icon-only" title="How to use, Safety & Map Credits" aria-label="Help and Credits">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5" />
-            <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
-          </svg>
-        </button>
-        <button id="btn-toggle-drawer" class="icon-btn icon-only" title="Toggle HUD Panel" aria-label="Toggle HUD Panel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+        <select id="theme-select" class="theme-select" title="Switch UI visual theme" aria-label="Theme">
+          <option value="topo">Topo</option>
+          <option value="nvg">NVG</option>
+          <option value="obsidian">Glass</option>
+        </select>
+
+        <button id="btn-open-info" class="icon-btn icon-only" type="button" title="How to use, Safety & Credits" aria-label="Help">?</button>
+        <button id="btn-toggle-drawer" class="icon-btn icon-only" type="button" title="Toggle Command Panel" aria-label="Toggle Drawer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <path d="M15 3v18" />
           </svg>
@@ -114,8 +111,8 @@
       </div>
     </header>
 
-    <!-- Browser-Direct Mode Onboarding Banner (shown when hosted statically & no folder selected yet) -->
-    <div id="browser-connect-banner" class="connect-banner glass hidden">
+    <!-- Browser-Direct Mode Onboarding Banner -->
+    <div id="browser-connect-banner" class="connect-banner surface hidden">
       <div class="connect-copy">
         <div class="connect-title">Connect your Tarkov Screenshots folder</div>
         <div class="connect-sub" id="connect-banner-sub">
@@ -128,35 +125,53 @@
       </div>
     </div>
 
-    <!-- Floating Floor & Exit Filter Bar (Bottom-Left above HUD) -->
+    <!-- Floating Live North Compass Rose (Left, under zoom controls) -->
+    <button id="compass-rose-btn" class="floating-compass surface" type="button" title="Map Orientation — Click to toggle North-Up / Heading-Up">
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" />
+        <g id="map-north-rose" transform="rotate(0 32 32)">
+          <polygon points="32,7 37,32 32,27 27,32" fill="#ef4444" />
+          <polygon points="32,57 36,32 32,37 28,32" fill="#64748b" />
+          <text x="32" y="21" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800">N</text>
+        </g>
+      </svg>
+      <span id="compass-mode-label" class="micro-label">GPS UP</span>
+    </button>
+
+    <!-- Floating Bottom-Left Layer Dock (Floors + Exits + PvE Overlays) -->
     <div class="floating-controls-row">
-      <div id="floor-bar" class="floating-pill-group glass hidden">
+      <div id="floor-bar" class="floating-pill-group surface hidden">
         <span class="micro-label">FLOOR</span>
         <div id="floor-buttons" class="floor-buttons"></div>
       </div>
 
-      <div id="poi-filter-bar" class="floating-pill-group glass">
-        <span class="micro-label">EXITS</span>
-        <button id="filter-pmc" class="legend-chip active pmc" type="button" title="Toggle PMC extracts">
-          <span class="legend-dot"></span>PMC
-        </button>
-        <button id="filter-scav" class="legend-chip active scav" type="button" title="Toggle Scav extracts">
-          <span class="legend-dot"></span>Scav
-        </button>
-        <button id="filter-shared" class="legend-chip active shared" type="button" title="Toggle Shared / Co-op extracts">
-          <span class="legend-dot"></span>Co-op
-        </button>
-        <button id="filter-transits" class="legend-chip active transit" type="button" title="Toggle map-to-map transits">
-          <span class="legend-diamond"></span>Transit
-        </button>
+      <div id="poi-filter-bar" class="floating-pill-group surface">
+        <span class="micro-label">LAYERS</span>
+        <button id="filter-pmc" class="legend-chip active pmc" type="button" title="PMC extracts"><span class="legend-dot"></span>PMC</button>
+        <button id="filter-scav" class="legend-chip active scav" type="button" title="Scav extracts"><span class="legend-dot"></span>Scav</button>
+        <button id="filter-shared" class="legend-chip active shared" type="button" title="Shared / Co-op extracts"><span class="legend-dot"></span>Co-op</button>
+        <button id="filter-transits" class="legend-chip active transit" type="button" title="Map-to-map transits"><span class="legend-diamond"></span>Transit</button>
+        <div class="divider-sm"></div>
+        <button id="filter-bosses" class="legend-chip active boss" type="button" title="PvE Boss spawn zones & live spawn %"><span class="legend-dot"></span>Bosses</button>
+        <button id="filter-hazards" class="legend-chip active hazard" type="button" title="Landmines, claymores & sniper borders"><span class="legend-dot"></span>Mines</button>
+        <button id="filter-switches" class="legend-chip active switch" type="button" title="Power & extract switches"><span class="legend-dot"></span>Switches</button>
+        <button id="filter-locks" class="legend-chip lock" type="button" title="Locked rooms & required keys"><span class="legend-dot"></span>Keys</button>
+        <button id="filter-labels" class="legend-chip active" type="button" title="POI & street callouts">Labels</button>
+        <div class="divider-sm"></div>
+        <button id="btn-drop-pin" class="legend-chip pin-mode" type="button" title="Drop custom loot/body/quest pins (or Shift+Click map)">+ Pin</button>
       </div>
     </div>
 
-    <!-- Floating Bottom-Left Coordinate & Attribution Bar -->
-    <div class="floating-bottom-hud glass">
+    <!-- Floating Bottom-Left Coordinate, Nearest Exit & Attribution Bar -->
+    <div class="floating-bottom-hud surface">
       <div class="hud-stat">
         <span class="micro-label">PLAYER</span>
         <span id="hud-player-summary" class="mono">Awaiting raid screenshot…</span>
+      </div>
+      <div class="divider-sm"></div>
+      <div id="hud-nearest-wrap" class="hud-stat hidden">
+        <span class="micro-label accent-label">NEAREST EXIT</span>
+        <button id="btn-nearest-guide" class="nearest-btn mono" type="button" title="Click to toggle guide line to nearest extract">—</button>
       </div>
       <div class="divider-sm"></div>
       <div class="hud-stat">
@@ -171,13 +186,12 @@
           href="https://github.com/the-hideout/tarkov-dev-svg-maps"
           target="_blank"
           rel="noopener noreferrer"
-          title="Maps by tarkov.dev community (CC BY-NC-SA 4.0)"
         >Maps: tarkov.dev (CC BY-NC-SA)</a>
       </div>
     </div>
 
-    <!-- Floating Right Glass Telemetry & Command Drawer -->
-    <aside id="hud-drawer" class="floating-drawer glass">
+    <!-- Floating Right Tactical Command Drawer -->
+    <aside id="hud-drawer" class="floating-drawer surface">
       <div class="drawer-hero">
         <div class="hero-top">
           <span class="section-eyebrow">LIVE TELEMETRY</span>
@@ -187,21 +201,15 @@
         <div class="compass-row">
           <div class="compass-dial" title="Map-aligned player heading (0° = North)">
             <svg viewBox="0 0 100 100" class="compass-svg">
-              <defs>
-                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
-                  <stop offset="100%" stop-color="rgba(255,255,255,0.04)" />
-                </linearGradient>
-              </defs>
-              <circle cx="50" cy="50" r="46" fill="rgba(7,10,16,0.75)" stroke="url(#ringGrad)" stroke-width="1.5" />
-              <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="2 5" />
-              <text x="50" y="15" text-anchor="middle" fill="#f43f5e" font-size="9" font-weight="700">N</text>
-              <text x="87" y="53" text-anchor="middle" fill="#64748b" font-size="8.5">E</text>
-              <text x="50" y="92" text-anchor="middle" fill="#64748b" font-size="8.5">S</text>
-              <text x="13" y="53" text-anchor="middle" fill="#64748b" font-size="8.5">W</text>
+              <circle cx="50" cy="50" r="46" fill="rgba(0,0,0,0.38)" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5" />
+              <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="2 5" />
+              <text x="50" y="15" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700">N</text>
+              <text x="87" y="53" text-anchor="middle" fill="#94a3b8" font-size="8.5">E</text>
+              <text x="50" y="92" text-anchor="middle" fill="#94a3b8" font-size="8.5">S</text>
+              <text x="13" y="53" text-anchor="middle" fill="#94a3b8" font-size="8.5">W</text>
               <g id="compass-needle" transform="rotate(0 50 50)">
-                <polygon points="50,18 55.5,52 50,46 44.5,52" fill="#f59e0b" />
-                <polygon points="50,80 53.5,52 50,56 46.5,52" fill="#475569" />
+                <polygon points="50,18 55.5,52 50,46 44.5,52" fill="var(--accent)" />
+                <polygon points="50,80 53.5,52 50,56 46.5,52" fill="#64748b" />
                 <circle cx="50" cy="50" r="3.5" fill="#f8fafc" />
               </g>
             </svg>
@@ -236,27 +244,54 @@
         </div>
       </div>
 
-      <nav class="tab-bar" role="tablist">
-        <button class="tab-btn active" data-tab="debug" role="tab">Debug</button>
+      <nav class="tab-bar tab-bar-4" role="tablist">
+        <button class="tab-btn active" data-tab="pve" role="tab">PvE Intel</button>
+        <button class="tab-btn" data-tab="debug" role="tab">Debug</button>
         <button class="tab-btn" data-tab="watcher" role="tab">Watcher</button>
         <button class="tab-btn" data-tab="bounds" role="tab">Bounds</button>
       </nav>
 
       <div class="drawer-body">
-        <!-- TAB 1: DEBUG & ACTIVITY LOG -->
-        <section class="tab-pane active" data-pane="debug">
+        <!-- TAB 1: PVE INTEL (Bosses, Nearest Extract, Custom Pins) -->
+        <section class="tab-pane active" data-pane="pve">
+          <div class="sub-header">
+            <span class="section-eyebrow">PVE BOSS ROSTER</span>
+            <span id="pve-map-meta" class="mono muted-xs">—</span>
+          </div>
+          <ul id="boss-roster-list" class="boss-list">
+            <li class="event-empty">Loading PvE intel…</li>
+          </ul>
+
+          <div class="section-divider"></div>
+
+          <div class="sub-header">
+            <span class="section-eyebrow">TACTICAL PINS (SHIFT+CLICK MAP)</span>
+            <button id="btn-clear-pins" class="pill-btn" type="button">Clear Pins</button>
+          </div>
+          <div class="pin-type-row">
+            <button class="pill-btn active-pin-type" data-pin-kind="loot" type="button">Loot / Body</button>
+            <button class="pill-btn" data-pin-kind="quest" type="button">Quest</button>
+            <button class="pill-btn" data-pin-kind="danger" type="button">Danger</button>
+          </div>
+          <ul id="custom-pins-list" class="event-list">
+            <li class="event-empty">Click <strong>+ Pin</strong> or <strong>Shift+Click</strong> anywhere on the map to mark loot bodies or quest spots.</li>
+          </ul>
+        </section>
+
+        <!-- TAB 2: DEBUG & ACTIVITY LOG -->
+        <section class="tab-pane" data-pane="debug">
           <dl class="kv-card mono">
             <div class="kv-row">
               <dt>QUATERNION</dt>
               <dd id="debug-quat">—</dd>
             </div>
             <div class="kv-row">
-              <dt>LEAFLET CRS</dt>
+              <dt>MAP COORDS</dt>
               <dd id="debug-crs">—</dd>
             </div>
             <div class="kv-row">
-              <dt>NORM (U, V)</dt>
-              <dd id="debug-uv">—</dd>
+              <dt>MAP BEARING</dt>
+              <dd id="debug-bearing">0° (North-Up)</dd>
             </div>
             <div class="kv-row">
               <dt>FILENAME</dt>
@@ -274,36 +309,25 @@
           </ul>
         </section>
 
-        <!-- TAB 2: WATCHER SETTINGS -->
+        <!-- TAB 3: WATCHER SETTINGS -->
         <section class="tab-pane" data-pane="watcher">
-          <!-- Local Server Folder Controls -->
           <div id="server-watcher-controls" class="field-block">
             <label for="watch-folder-input" class="section-eyebrow">SCREENSHOTS FOLDER</label>
             <div class="input-action-row">
-              <input
-                id="watch-folder-input"
-                type="text"
-                class="modern-input mono"
-                placeholder="./test-screenshots"
-                spellcheck="false"
-              />
+              <input id="watch-folder-input" type="text" class="modern-input mono" placeholder="./test-screenshots" spellcheck="false" />
               <button id="btn-apply-folder" class="btn-accent">Apply</button>
             </div>
-
             <div class="preset-pills">
               <button id="btn-preset-test" class="pill-btn" type="button">./test-screenshots</button>
               <button id="btn-preset-tarkov" class="pill-btn" type="button">Tarkov Documents</button>
             </div>
-
             <div id="watch-resolved-path" class="resolved-note mono"></div>
-
             <div id="watch-error-banner" class="alert-box hidden">
               <span id="watch-error-text"></span>
               <button id="btn-create-folder" class="pill-btn" type="button">Create Folder</button>
             </div>
           </div>
 
-          <!-- Browser Direct Mode Controls (Zero-Install Static Hosting) -->
           <div id="browser-watcher-controls" class="field-block hidden">
             <span class="section-eyebrow">BROWSER FOLDER ACCESS</span>
             <p class="setting-desc">
@@ -332,20 +356,13 @@
 
           <div class="section-divider"></div>
 
-          <!-- Local Server Logs Watcher Controls -->
           <div id="server-logs-controls" class="field-block">
             <div class="sub-header">
-              <label for="logs-folder-input" class="section-eyebrow">TARKOV LOGS (AUTO-MAP)</label>
+              <label for="logs-folder-input" class="section-eyebrow">TARKOV LOGS (AUTO-MAP &amp; TIMER)</label>
               <span id="logs-status-badge" class="pill-badge muted">OFF</span>
             </div>
             <div class="input-action-row">
-              <input
-                id="logs-folder-input"
-                type="text"
-                class="modern-input mono"
-                placeholder="C:\Battlestate Games\EFT\Logs"
-                spellcheck="false"
-              />
+              <input id="logs-folder-input" type="text" class="modern-input mono" placeholder="C:\Battlestate Games\EFT\Logs" spellcheck="false" />
               <button id="btn-apply-logs" class="btn-accent">Apply</button>
             </div>
             <div class="preset-pills">
@@ -357,14 +374,13 @@
             </div>
           </div>
 
-          <!-- Browser Direct Mode Logs Controls -->
           <div id="browser-logs-controls" class="field-block hidden">
             <div class="sub-header">
               <span class="section-eyebrow">TARKOV LOGS (OPTIONAL AUTO-MAP)</span>
               <span id="browser-logs-badge" class="pill-badge muted">OFF</span>
             </div>
             <p class="setting-desc">
-              Optional: select your game's <code>Logs</code> folder to automatically switch maps and clear old trails when loading into a raid.
+              Optional: select your game's <code>Logs</code> folder to auto-switch maps, detect PvE mode, and auto-start the raid timer.
             </p>
             <div class="action-row">
               <button id="btn-pick-logs" class="btn-ghost full" type="button">Select Logs Folder</button>
@@ -396,11 +412,11 @@
           </div>
         </section>
 
-        <!-- TAB 3: BOUNDS & MAP APPEARANCE -->
+        <!-- TAB 4: BOUNDS & MAP APPEARANCE -->
         <section class="tab-pane" data-pane="bounds">
           <div class="sub-header">
             <span class="section-eyebrow">CALIBRATION</span>
-            <span id="bounds-map-name" class="pill-badge amber">CUSTOMS</span>
+            <span id="bounds-map-name" class="pill-badge amber">SHORELINE</span>
           </div>
 
           <div class="bounds-grid">
@@ -440,7 +456,7 @@
               <span class="section-eyebrow">MAP BRIGHTNESS</span>
               <span id="brightness-value" class="mono muted-xs">100%</span>
             </div>
-            <input id="map-brightness" type="range" min="55" max="135" value="100" class="modern-range" />
+            <input id="map-brightness" type="range" min="55" max="140" value="100" class="modern-range" />
           </div>
         </section>
       </div>
@@ -448,38 +464,41 @@
 
     <!-- Help, Safety & Attribution Modal -->
     <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-      <div class="modal-card glass">
+      <div class="modal-card surface">
         <div class="modal-header">
-          <h2 id="info-modal-title">How EFT Radar Works &amp; Credits</h2>
+          <h2 id="info-modal-title">EFT Radar — Dynamic PvE Guide &amp; Credits</h2>
           <button id="btn-close-info" class="icon-btn icon-only" aria-label="Close modal">✕</button>
         </div>
 
         <div class="modal-body">
           <div class="info-section">
-            <h3>1. How Tracking Works (Manual GPS Ping)</h3>
+            <h3>1. Dynamic Heading-Up GPS &amp; Satellite Maps</h3>
             <p>
-              Each time you press your <strong>Tarkov Screenshot key inside a raid</strong>, the game writes your <code>X, Y, Z</code> coordinates and facing angle into the filename. One screenshot plots one position pin and connects your trail—press it again whenever you want an updated ping.
-            </p>
-            <p class="info-note">
-              <strong>Windows 11 Tip:</strong> If pressing <code>PrtScn</code> saves to <code>Pictures\Screenshots</code> instead of <code>Documents\Escape from Tarkov\Screenshots</code>, rebind <strong>Screenshot</strong> inside Tarkov (<em>Settings → Controls</em>) to a free key like <code>F11</code>, <code>Insert</code>, or a mouse side button.
+              With <strong>Heading-Up</strong> enabled, the map automatically rotates around your position whenever you drop a screenshot ping—so <strong>straight ahead in-game is always straight UP on the map</strong>, and all labels stay upright. Switch between <strong>Satellite</strong> aerial terrain and <strong>Vector</strong> indoor floors anytime, or use <strong>↺ / N / ↻</strong> to rotate manually.
             </p>
           </div>
 
           <div class="info-section">
-            <h3>2. Privacy &amp; Anti-Cheat Safety</h3>
+            <h3>2. PvE Intel, Timer &amp; Custom Pins</h3>
             <p>
-              This app is <strong>100% local and passive</strong>—it only reads screenshot filenames from the folder you choose. No screenshots or data are uploaded anywhere, and it never touches game memory or network traffic. Keep screenshots manual (avoid automated key-pressing macros).
+              Toggle <strong>Bosses</strong> (PvE spawn % &amp; zones), <strong>Mines</strong> (landmines &amp; sniper borders), <strong>Switches</strong>, and <strong>Keys</strong> directly from the bottom layer bar. Click <strong>+ Pin</strong> (or <strong>Shift+Click</strong> the map) to drop loot/body/quest markers with live distance &amp; bearing from your position.
             </p>
           </div>
 
           <div class="info-section">
-            <h3>3. Map Attribution &amp; License</h3>
+            <h3>3. Privacy, Keybinds &amp; Anti-Cheat Safety</h3>
             <p>
-              Interactive vector maps and coordinate calibrations are sourced from the open-source
-              <a href="https://tarkov.dev/" target="_blank" rel="noopener noreferrer">tarkov.dev</a> ecosystem
-              (<a href="https://github.com/the-hideout/tarkov-dev-svg-maps" target="_blank" rel="noopener noreferrer">the-hideout/tarkov-dev-svg-maps</a>),
-              used under <strong>Creative Commons CC BY-NC-SA 4.0</strong> (Attribution · Non-Commercial · Share-Alike).
-              Not affiliated with Battlestate Games.
+              100% local and passive—only reads screenshot filenames and plain-text logs on disk, with zero uploads and zero game memory access. Keep screenshots manual (no macros). If Windows intercepts <code>PrtScn</code>, rebind <strong>Screenshot</strong> inside Tarkov to <code>F11</code>, <code>Insert</code>, or a mouse side button.
+            </p>
+          </div>
+
+          <div class="info-section">
+            <h3>4. Attribution &amp; License (CC BY-NC-SA 4.0)</h3>
+            <p>
+              Satellite tiles, vector SVGs, PvE boss/hazard/key data, extracts, and transits are sourced from
+              <a href="https://tarkov.dev/" target="_blank" rel="noopener noreferrer">tarkov.dev</a> and
+              <a href="https://github.com/the-hideout/tarkov-dev-svg-maps" target="_blank" rel="noopener noreferrer">the-hideout/tarkov-dev-svg-maps</a>
+              under <strong>Creative Commons CC BY-NC-SA 4.0</strong> (Non-Commercial · Share-Alike). Not affiliated with Battlestate Games.
             </p>
           </div>
         </div>

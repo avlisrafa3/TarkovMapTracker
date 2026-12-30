@@ -7,8 +7,9 @@ const DATA_DIR = path.join(ROOT_DIR, 'public', 'data');
 
 const MAPS_JSON_URL =
   'https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json';
-const API_MAPS_URL = 'https://json.tarkov.dev/regular/maps';
-const API_MAPS_LANG_URL = 'https://json.tarkov.dev/regular/maps_en';
+const PVE_MAPS_URL = 'https://json.tarkov.dev/pve/maps';
+const PVE_MAPS_LANG_URL = 'https://json.tarkov.dev/pve/maps_en';
+const ITEMS_LANG_URL = 'https://json.tarkov.dev/regular/items_en';
 
 const DISPLAY_NAMES = {
   customs: 'Customs',
@@ -75,27 +76,67 @@ async function fetchSvg(svgUrl, filename) {
   throw new Error(`Failed to fetch SVG for ${filename}`);
 }
 
-async function fetchExtractsAndTransits() {
+function humanizeZoneName(raw) {
+  if (!raw || typeof raw !== 'string') return 'Spawn Zone';
+  return raw
+    .replace(/^Zone/i, '')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .trim() || raw;
+}
+
+function averagePosition(positions) {
+  if (!Array.isArray(positions) || positions.length === 0) return null;
+  let sx = 0;
+  let sy = 0;
+  let sz = 0;
+  let count = 0;
+  for (const p of positions) {
+    if (p && Number.isFinite(p.x) && Number.isFinite(p.z)) {
+      sx += p.x;
+      sy += Number.isFinite(p.y) ? p.y : 0;
+      sz += p.z;
+      count += 1;
+    }
+  }
+  if (!count) return null;
+  return {
+    x: Number((sx / count).toFixed(2)),
+    y: Number((sy / count).toFixed(2)),
+    z: Number((sz / count).toFixed(2))
+  };
+}
+
+async function fetchPveMapDetails() {
   try {
-    const [mapsRes, langRes] = await Promise.all([
-      fetch(API_MAPS_URL),
-      fetch(API_MAPS_LANG_URL)
+    const [mapsRes, langRes, itemsRes] = await Promise.all([
+      fetch(PVE_MAPS_URL),
+      fetch(PVE_MAPS_LANG_URL),
+      fetch(ITEMS_LANG_URL)
     ]);
     if (!mapsRes.ok || !langRes.ok) {
       throw new Error(`HTTP ${mapsRes.status}/${langRes.status}`);
     }
-    const [mapsPayload, langPayload] = await Promise.all([mapsRes.json(), langRes.json()]);
+    const [mapsPayload, langPayload, itemsPayload] = await Promise.all([
+      mapsRes.json(),
+      langRes.json(),
+      itemsRes.ok ? itemsRes.json() : Promise.resolve({ data: {} })
+    ]);
+
     const dict = langPayload.data || {};
+    const itemsDict = itemsPayload.data || {};
+    const mobs = mapsPayload.data?.mobs || {};
     const apiMaps = Object.values(mapsPayload.data?.maps || {});
 
     const byNormalizedName = new Map();
+
     for (const m of apiMaps) {
       const extracts = (m.extracts || [])
         .filter((e) => e.position && Number.isFinite(e.position.x) && Number.isFinite(e.position.z))
         .map((e) => ({
           id: e.id,
           name: dict[e.name] || e.name,
-          faction: e.faction || 'shared', // 'pmc' | 'scav' | 'shared'
+          faction: e.faction || 'shared',
           x: Number(e.position.x.toFixed(2)),
           y: Number((e.position.y || 0).toFixed(2)),
           z: Number(e.position.z.toFixed(2))
@@ -117,12 +158,112 @@ async function fetchExtractsAndTransits() {
           };
         });
 
-      byNormalizedName.set(m.normalizedName, { extracts, transits });
+      // Deduplicate and aggregate PvE bosses by mob ID
+      const bossMap = new Map();
+      for (const b of m.bosses || []) {
+        const mobDef = mobs[b.mob] || {};
+        const name = dict[mobDef.name] || dict[b.mob] || humanizeZoneName(b.mob);
+        const chancePct = Math.round((Number(b.spawnChance) || 0) * 100);
+        const escorts = (b.escorts || []).map((esc) => {
+          const escDef = mobs[esc.mob] || {};
+          const escName = dict[escDef.name] || dict[esc.mob] || humanizeZoneName(esc.mob);
+          const maxCount = Math.max(0, ...(esc.amount || []).map((a) => a.count || 0));
+          return maxCount ? `${escName} (x${maxCount})` : escName;
+        });
+
+        const zones = [];
+        for (const loc of b.spawnLocations || []) {
+          const center = averagePosition(loc.positions);
+          if (!center) continue;
+          zones.push({
+            zone: dict[loc.name] || humanizeZoneName(loc.name),
+            chance: Math.round((Number(loc.chance) || 0) * 100),
+            x: center.x,
+            y: center.y,
+            z: center.z
+          });
+        }
+
+        if (!bossMap.has(b.mob)) {
+          bossMap.set(b.mob, {
+            id: b.mob,
+            name,
+            spawnChance: chancePct,
+            escorts,
+            zones
+          });
+        } else {
+          const existing = bossMap.get(b.mob);
+          existing.spawnChance = Math.max(existing.spawnChance, chancePct);
+          for (const z of zones) {
+            if (!existing.zones.some((ez) => Math.hypot(ez.x - z.x, ez.z - z.z) < 20)) {
+              existing.zones.push(z);
+            }
+          }
+        }
+      }
+
+      const bosses = Array.from(bossMap.values())
+        .filter((b) => b.spawnChance > 0)
+        .sort((a, b) => b.spawnChance - a.spawnChance);
+
+      const hazards = (m.hazards || [])
+        .filter((h) => h.position && Number.isFinite(h.position.x) && Number.isFinite(h.position.z))
+        .map((h) => ({
+          id: h.id,
+          type: h.hazardType || 'hazard',
+          name:
+            h.hazardType === 'minefield'
+              ? 'Minefield'
+              : h.hazardType === 'sniper'
+                ? 'Sniper Border'
+                : dict[h.name] || 'Hazard',
+          x: Number(h.position.x.toFixed(2)),
+          z: Number(h.position.z.toFixed(2)),
+          outline: Array.isArray(h.outline)
+            ? h.outline
+                .filter((p) => Number.isFinite(p.x) && Number.isFinite(p.z))
+                .map((p) => [Number(p.x.toFixed(1)), Number(p.z.toFixed(1))])
+            : []
+        }));
+
+      const switches = (m.switches || [])
+        .filter((s) => s.position && Number.isFinite(s.position.x) && Number.isFinite(s.position.z))
+        .map((s) => ({
+          id: s.id,
+          name: dict[s.name] || humanizeZoneName(s.name),
+          x: Number(s.position.x.toFixed(2)),
+          y: Number((s.position.y || 0).toFixed(2)),
+          z: Number(s.position.z.toFixed(2))
+        }));
+
+      const locks = (m.locks || [])
+        .filter((l) => l.position && Number.isFinite(l.position.x) && Number.isFinite(l.position.z))
+        .map((l) => ({
+          id: l.id,
+          keyName: itemsDict[`${l.key} Name`] || dict[l.key] || 'Key Required',
+          shortName: itemsDict[`${l.key} ShortName`] || 'Key',
+          lockType: l.lockType || 'door',
+          needsPower: Boolean(l.needsPower),
+          x: Number(l.position.x.toFixed(2)),
+          y: Number((l.position.y || 0).toFixed(2)),
+          z: Number(l.position.z.toFixed(2))
+        }));
+
+      byNormalizedName.set(m.normalizedName, {
+        raidDuration: Number(m.raidDuration) || 40,
+        extracts,
+        transits,
+        bosses,
+        hazards,
+        switches,
+        locks
+      });
     }
 
     return byNormalizedName;
   } catch (err) {
-    console.warn('[sync] Warning: could not fetch extracts/transits API:', err.message);
+    console.warn('[sync] Warning: could not fetch PvE map details:', err.message);
     return new Map();
   }
 }
@@ -131,11 +272,8 @@ async function main() {
   fs.mkdirSync(MAPS_DIR, { recursive: true });
   fs.mkdirSync(DATA_DIR, { recursive: true });
 
-  console.log('[sync] Fetching tarkov.dev maps.json + extracts & transits...');
-  const [res, poiByMap] = await Promise.all([
-    fetch(MAPS_JSON_URL),
-    fetchExtractsAndTransits()
-  ]);
+  console.log('[sync] Fetching tarkov.dev maps.json + PvE bosses, hazards, locks, switches...');
+  const [res, pveByMap] = await Promise.all([fetch(MAPS_JSON_URL), fetchPveMapDetails()]);
   if (!res.ok) {
     throw new Error(`Failed to fetch maps.json: HTTP ${res.status}`);
   }
@@ -158,9 +296,10 @@ async function main() {
     fs.writeFileSync(localSvgPath, svgText, 'utf8');
 
     const dims = extractSvgDimensions(svgText);
-    const rawBounds = interactive.svgBounds || interactive.bounds;
-    const xs = [rawBounds[0][0], rawBounds[1][0]];
-    const zs = [rawBounds[0][1], rawBounds[1][1]];
+    const tileRawBounds = interactive.bounds;
+    const svgRawBounds = interactive.svgBounds || interactive.bounds;
+    const xs = [svgRawBounds[0][0], svgRawBounds[1][0]];
+    const zs = [svgRawBounds[0][1], svgRawBounds[1][1]];
     const minX = Math.min(...xs);
     const maxX = Math.max(...xs);
     const minZ = Math.min(...zs);
@@ -190,29 +329,49 @@ async function main() {
         size: l.size || 70
       }));
 
-    const poi = poiByMap.get(id) || { extracts: [], transits: [] };
+    const pve = pveByMap.get(id) || {
+      raidDuration: 40,
+      extracts: [],
+      transits: [],
+      bosses: [],
+      hazards: [],
+      switches: [],
+      locks: []
+    };
 
     catalog.push({
       id,
       name: DISPLAY_NAMES[id] || id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
       image: `/maps/${localSvgName}`,
       isVectorSvg: true,
+      tilePath: interactive.tilePath || null,
+      tileSize: interactive.tileSize || 256,
+      minZoom: interactive.minZoom || 1,
+      maxZoom: interactive.maxZoom || 6,
+      transform: interactive.transform || null,
+      tileBounds: tileRawBounds || null,
+      svgBoundsRaw: svgRawBounds || null,
       width: Number(dims.width.toFixed(2)),
       height: Number(dims.height.toFixed(2)),
       bounds: { minX, maxX, minZ, maxZ },
       coordinateRotation: Number(interactive.coordinateRotation || 0),
       yawOffset: 0,
       defaultLayer: interactive.svgLayer || 'Ground_Level',
+      raidDuration: pve.raidDuration,
       layers,
       labels,
-      extracts: poi.extracts,
-      transits: poi.transits,
+      extracts: pve.extracts,
+      transits: pve.transits,
+      bosses: pve.bosses,
+      hazards: pve.hazards,
+      switches: pve.switches,
+      locks: pve.locks,
       author: interactive.author || 'tarkov.dev',
       source
     });
 
     console.log(
-      `OK (${Math.round(svgText.length / 1024)} KB, extracts=${poi.extracts.length}, transits=${poi.transits.length})`
+      `OK (sat=${Boolean(interactive.tilePath)}, dur=${pve.raidDuration}m, bosses=${pve.bosses.length}, hazards=${pve.hazards.length}, locks=${pve.locks.length}, switches=${pve.switches.length})`
     );
   }
 
@@ -224,7 +383,7 @@ async function main() {
 
   const outPath = path.join(DATA_DIR, 'tarkov-maps.json');
   fs.writeFileSync(outPath, JSON.stringify(catalog, null, 2), 'utf8');
-  console.log(`[sync] Saved ${catalog.length} maps with extracts & transits to ${outPath}`);
+  console.log(`[sync] Saved ${catalog.length} PvE-enriched maps to ${outPath}`);
 }
 
 main().catch((err) => {

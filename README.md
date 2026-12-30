@@ -6,12 +6,18 @@ A **100% local, privacy-first** Escape from Tarkov live map tracker that plots y
 
 ## Features
 
-- **100% Local & Zero Uploads:** Runs directly inside your browser (Chrome, Edge, or Brave) or via a local Node.js server. Screenshots never leave your PC.
-- **High-Detail Vector Maps (`tarkov.dev`):** Crisp zoomable SVG maps for **Customs, Shoreline, Woods, Interchange, Reserve, Streets of Tarkov, Lighthouse, Ground Zero, Factory, and Terminal**, complete with multi-floor layers (`Ground`, `2nd Floor`, `3rd Floor`, `Underground`/`Bunkers`).
-- **Exits & Map Transits:** Color-coded **PMC (emerald)**, **Scav (amber)**, **Shared/Co-op (cyan)** extracts and **Map Transits (violet `⇄`)** with one-click faction filters and hover tooltips showing distance in meters from your last ping.
-- **Auto-Map Switching (`Logs\` Watcher):** Passively reads Tarkov's plain-text `application_*.log` to auto-switch the active map when you load into a raid, clear your previous raid's trail, and display raid status (`MENU` → `LOADING` → `IN RAID`).
-- **Auto-Delete Processed Screenshots:** Optional toggle that removes parsed raid `.png` files after reading while keeping non-coordinate screenshots (like menu or stash captures) untouched.
-- **Full Calibration & Debug HUD:** Compass dial, map-aligned heading (`0–360°`), `X/Y/Z` coordinates, raw quaternion, Leaflet CRS coordinates, live cursor coordinates, and editable map bounds (`minX`, `maxX`, `minZ`, `maxZ`, rotation, yaw offset).
+- **Dynamic Heading-Up GPS Mode:** Automatically rotates the map around your player position whenever you ping—so **straight ahead in-game is always straight UP on screen**, with counter-rotated upright labels, a live rotating North compass rose, and manual `↺ / N / ↻` rotation.
+- **Satellite Aerial & Vector Floor Maps (`tarkov.dev`):** Toggle instantaneously between real top-down **Satellite** terrain imagery and crisp **Vector** indoor floor plans (`Ground`, `2nd Floor`, `3rd Floor`, `Underground`/`Bunkers`) across **Customs, Shoreline, Woods, Interchange, Reserve, Streets of Tarkov, Lighthouse, Ground Zero, Factory, and Terminal**.
+- **3 Switchable Visual Themes:** **Topo** (military topographical tablet HUD), **NVG** (phosphor night-vision green), and **Glass** (translucent dark obsidian).
+- **PvE-Exclusive Tactical Suite (`json.tarkov.dev/pve/maps`):**
+  - **PvE Boss Roster & Zones:** Live PvE spawn chances (`%`), escorts, and exact spawn zones on the map (Sanitar, The Goons, Partisan, Cultists, Reshala, Killa, Tagilla, Shturman, Glukhar, Kaban, Kollontay, AI PMCs).
+  - **Minefields & Sniper Hazards:** Red dashed danger polygons for landmines, claymores, and sniper borders.
+  - **Keyed Rooms & Power Switches:** Toggleable pins showing exact English key names and power switches.
+  - **PvE Raid Countdown Timer & Nearest Extract:** Auto-detects `Session mode: Pve` and starts the map's exact countdown timer from `Logs\`, plus calculates distance, bearing, and an optional guide line to your closest extract.
+  - **Custom Tactical Pins:** Click **+ Pin** or **Shift+Click** anywhere on the map to mark loot bodies, quest items, or danger spots with live distance & bearing.
+- **Exits & Map Transits:** Color-coded **PMC (emerald)**, **Scav (amber)**, **Shared/Co-op (cyan)** extracts and **Map Transits (violet `⇄`)** with one-click faction filters and hover distance/bearing tooltips.
+- **Auto-Map Switching (`Logs\` Watcher) & Auto-Delete Screenshots:** Passively reads Tarkov's `application_*.log` to auto-switch maps and clear old raid trails, plus optional auto-deletion of processed raid PNGs.
+- **100% Local & Zero Uploads:** Runs directly inside Chrome/Edge/Brave or via a local Node.js server. Screenshots never leave your PC.
 
 ---
 
